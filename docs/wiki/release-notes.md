@@ -7,6 +7,10 @@ Current target baseline:
 - Fabric and NeoForge
 - Java 25
 
+## 2.1.2 Development
+
+- fixed getting disconnected sometimes on 1.20.1
+
 ## 2.1.1 Development
 
 - also figured out stonecutter to allow for 1.20.1 forge/fabric and 26.3 neoforge/fabric&#x20;
