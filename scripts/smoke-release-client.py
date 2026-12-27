@@ -174,7 +174,7 @@ def run(command, run_dir, artifact, project_root, legacy=False, neoforge=None, l
                                 source_path = archive[1]
                             elif source.scheme != 'file':
                                 raise RuntimeError(f'Wrong Sagittary code origin: {line}')
-                            loaded = windows_path(source_path.lstrip('/')) if neoforge else Path(source_path)
+                            loaded = windows_path(source_path.lstrip('/')) if os.name == 'nt' else Path(source_path)
                             if not loaded.samefile(expected):
                                 raise RuntimeError(f'Wrong Sagittary code origin: {line}')
                 options = run_dir / 'options.txt'
