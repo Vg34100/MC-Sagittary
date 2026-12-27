@@ -46,7 +46,7 @@ public record TopazPulsePayload(List<BlockPos> targets)
             buffer.writeVarInt(targets.size());
             targets.forEach(buffer::writeBlockPos);
             dev.architectury.networking.NetworkManager.sendToPlayer(player, ID, buffer);
-        } finally { buffer.release(); }
+        } catch (RuntimeException failed) { buffer.release(); throw failed; } // once sent, the packet owns the buffer
         *///? }
     }
 }

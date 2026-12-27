@@ -43,7 +43,7 @@ public record CycleQuiverPayload(int containerId, int slot, boolean forward)
         try {
             buffer.writeVarInt(containerId).writeVarInt(slot).writeBoolean(forward);
             dev.architectury.networking.NetworkManager.sendToServer(ID, buffer);
-        } finally { buffer.release(); }
+        } catch (RuntimeException failed) { buffer.release(); throw failed; } // once sent, the packet owns the buffer
         *///? }
     }
 
