@@ -104,6 +104,10 @@ def staged_release(run_dir, artifact, sha256):
 
 def run(command, run_dir, artifact, project_root, legacy=False, neoforge=None, log_dir=None):
     run_dir = Path(run_dir)
+    if neoforge:
+        log_dir = Path(log_dir)
+        # On native Windows the client is a child of this fresh log directory.
+        log_dir.mkdir(parents=True, exist_ok=False)
     run_dir.mkdir(parents=True, exist_ok=False)
     (run_dir / 'options.txt').write_text('soundCategory_master:0.0\n', encoding='utf8')  # launch muted
     sha256 = hashlib.sha256(artifact.read_bytes()).hexdigest()
@@ -112,8 +116,6 @@ def run(command, run_dir, artifact, project_root, legacy=False, neoforge=None, l
     dependencies = ''
     if neoforge:
         root, executable, version = neoforge
-        log_dir = Path(log_dir)
-        log_dir.mkdir(parents=True, exist_ok=False)
         try:
             acquire_portablemc(executable)
             launch = neoforge_command(executable, root, version, legacy)
