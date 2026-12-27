@@ -180,9 +180,11 @@ dependencies {
     modDependency("dev.architectury:architectury-${loader}:${required('architectury_api_version')}")
     compileOnly "mezz.jei:jei-${minecraftVersion}-common-api:${required('jei_version')}"
     compileOnly "mezz.jei:jei-${minecraftVersion}-${loader}-api:${required('jei_version')}"
-    add(legacy ? 'modRuntimeOnly' : 'runtimeOnly', "mezz.jei:jei-${minecraftVersion}-${loader}:${required('jei_version')}")
+    add(legacy ? 'modRuntimeOnly' : 'runtimeOnly', "mezz.jei:jei-${minecraftVersion}-${loader}:${required('jei_version')}") { if (isForge) transitive = false }
     // JEI 15 on 1.20.1 needs its config library at dev runtime (its POM doesn't bring it).
-    if (matrix.getProperty('jei_config_version')) add(legacy ? 'modRuntimeOnly' : 'runtimeOnly', "net.mezzdev.config:mezz_config-${minecraftVersion}-${loader}:${required('jei_config_version')}")
+    // With JEI loaded alone on Forge, its plain helper library goes on the dev classpath by hand.
+    if (isForge) forgeRuntimeLibrary "net.mezzdev:deduplicating-runner:0.1.0"
+    if (matrix.getProperty('jei_config_version')) add(legacy ? 'modRuntimeOnly' : 'runtimeOnly', "net.mezzdev.config:mezz_config-${minecraftVersion}-${loader}:${required('jei_config_version')}") { transitive = false }
 }
 apply from: rootProject.file('gradle/dev-integrations.gradle')
 configureDevIntegrations(matrix, legacy)

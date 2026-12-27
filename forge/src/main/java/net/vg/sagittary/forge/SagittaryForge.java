@@ -2,7 +2,7 @@ package net.vg.sagittary.forge;
 
 import dev.architectury.platform.forge.EventBuses;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -16,6 +16,6 @@ public final class SagittaryForge {
         EventBuses.registerModEventBus(Sagittary.MOD_ID, bus);
         Sagittary.init();
         bus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ObjectRegistry::registerDispenserBehaviors));
-        DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> () -> SagittaryForgeClient.init(bus));
+        if (FMLEnvironment.dist == Dist.CLIENT) SagittaryForgeClient.init(bus);
     }
 }
