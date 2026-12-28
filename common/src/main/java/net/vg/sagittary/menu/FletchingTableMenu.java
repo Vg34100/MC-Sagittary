@@ -279,6 +279,7 @@ public class FletchingTableMenu extends AbstractContainerMenu {
             if (player instanceof ServerPlayer serverPlayer) {
                 ArrowDiscoveryAdvancements.recordCraft(serverPlayer, stack);
             }
+            access.execute(net.vg.sagittary.feel.SagittaryFeel::fletchCraft);
             // Consume one item from each input slot
             fletchingContainer.removeItem(TIP_SLOT, 1);
             fletchingContainer.removeItem(SHAFT_SLOT, 1);

@@ -167,6 +167,7 @@ public class QuiverItem extends Item {
             stack.setCount(remainder.getCount());
             slot.setChanged();
             player.playSound(SoundEvents.BUNDLE_INSERT);
+            net.vg.sagittary.feel.SagittaryFeel.quiverInsert(player);
         }
         return true;
     }
@@ -185,6 +186,7 @@ public class QuiverItem extends Item {
             ItemStack remainder = storeArrows(quiver, other);
             other.setCount(remainder.getCount());
             player.playSound(SoundEvents.BUNDLE_INSERT);
+            net.vg.sagittary.feel.SagittaryFeel.quiverInsert(player);
         }
         return true;
     }
@@ -221,7 +223,11 @@ public class QuiverItem extends Item {
     public static boolean consumeArrowFromInventory(Player player, ItemStack weapon) {
         if (player.getAbilities().instabuild) return true;
         ItemStack quiver = findQuiverWithArrows(player);
-        if (!quiver.isEmpty()) return !removeOneArrow(quiver).isEmpty();
+        if (!quiver.isEmpty()) {
+            boolean drawn = !removeOneArrow(quiver).isEmpty();
+            if (drawn) net.vg.sagittary.feel.SagittaryFeel.quiverDraw(player);
+            return drawn;
+        }
         ItemStack arrow = player.getProjectile(weapon);
         if (arrow.isEmpty()) return false;
         arrow.shrink(1);

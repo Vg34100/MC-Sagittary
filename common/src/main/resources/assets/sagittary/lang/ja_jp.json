@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "アメジストの矢",
   "item.sagittary.component_arrow": "組み立て矢",
+  "entity.sagittary.component_arrow": "組み立て矢",
   "item.sagittary.component_arrow.flint": "火打石の矢",
   "item.sagittary.component_arrow.amethyst": "アメジストの矢",
   "item.sagittary.component_arrow.copper": "銅の矢",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "矢じり",
   "tooltip.sagittary.shaft": "矢柄",
   "tooltip.sagittary.fletching": "矢羽根",
+  "tooltip.sagittary.target_signal": "的の信号強度: %s",
   "container.sagittary.fletching_table": "矢細工台",
   "component.sagittary.flint_tip": "火打石の矢じり",
   "component.sagittary.amethyst_tip": "アメジストの矢じり",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "一枚上手",
   "advancement.sagittary.diamond.description": "ダイヤモンドの矢を作る",
   "advancement.sagittary.echo_shard.title": "深淵の残響",
-  "advancement.sagittary.echo_shard.description": "残響の欠片の矢を作る"
+  "advancement.sagittary.echo_shard.description": "残響の欠片の矢を作る",
+  "config.jade.plugin_sagittary.arrow_parts": "矢のパーツ"
 }

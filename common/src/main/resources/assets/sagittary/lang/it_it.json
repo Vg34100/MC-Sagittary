@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "Freccia di ametista",
   "item.sagittary.component_arrow": "Freccia componibile",
+  "entity.sagittary.component_arrow": "Freccia componibile",
   "item.sagittary.component_arrow.flint": "Freccia di selce",
   "item.sagittary.component_arrow.amethyst": "Freccia di ametista",
   "item.sagittary.component_arrow.copper": "Freccia di rame",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "Punta",
   "tooltip.sagittary.shaft": "Asta",
   "tooltip.sagittary.fletching": "Impennaggio",
+  "tooltip.sagittary.target_signal": "Segnale sul bersaglio: %s",
   "container.sagittary.fletching_table": "Banco da impennatura",
   "component.sagittary.flint_tip": "Punta di selce",
   "component.sagittary.amethyst_tip": "Punta di ametista",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "Un taglio superiore",
   "advancement.sagittary.diamond.description": "Crea una freccia di diamante",
   "advancement.sagittary.echo_shard.title": "Echi dal profondo",
-  "advancement.sagittary.echo_shard.description": "Crea una freccia di scheggia di risonanza"
+  "advancement.sagittary.echo_shard.description": "Crea una freccia di scheggia di risonanza",
+  "config.jade.plugin_sagittary.arrow_parts": "Parti della freccia"
 }

@@ -1,0 +1,29 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2.0
+  },
+  "additional_wants": {
+    "id": "minecraft:arrow",
+    "count": 8.0
+  },
+  "gives": {
+    "id": "sagittary:component_arrow",
+    "count": 8,
+    "components": {
+      "sagittary:arrow_parts": {
+        "tip": "copper",
+        "shaft": "stick",
+        "fletching": "feather"
+      },
+      "minecraft:custom_model_data": {
+        "strings": [
+          "31"
+        ]
+      }
+    }
+  },
+  "max_uses": 12.0,
+  "xp": 10.0,
+  "reputation_discount": 0.05
+}

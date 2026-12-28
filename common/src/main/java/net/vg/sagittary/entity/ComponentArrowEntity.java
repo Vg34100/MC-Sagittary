@@ -43,6 +43,8 @@ public class ComponentArrowEntity extends AbstractArrow {
     private int pierceCount = 0;
     private static final int MAX_BOUNCES = 4;
     private static final int MAX_PIERCES = 4;
+    /** Vanilla archer flavour kept on their component arrows: 1 = stray slowness, 2 = bogged poison. */
+    private int archerEffect = 0;
 
     public ComponentArrowEntity(EntityType<? extends ComponentArrowEntity> entityType, Level level) {
         super(entityType, level);
@@ -75,6 +77,9 @@ public class ComponentArrowEntity extends AbstractArrow {
         if (pickupItemStack.getItem() instanceof ComponentArrowItem) {
             loadComponentsFromStack(pickupItemStack);
         }
+        var archer = net.vg.sagittary.loot.MobArrows.of(shooter);
+        if (archer == net.vg.sagittary.loot.MobArrows.Archer.STRAY) archerEffect = 1;
+        else if (archer == net.vg.sagittary.loot.MobArrows.Archer.BOGGED) archerEffect = 2;
     }
 
     //? if >=1.21 {
@@ -288,6 +293,14 @@ public class ComponentArrowEntity extends AbstractArrow {
         this.tipEffect.onEntityHit(entityHitResult, this);
         this.shaftEffect.onEntityHit(entityHitResult, this);
         this.fletchingEffect.onEntityHit(entityHitResult, this);
+
+        if (archerEffect != 0 && !this.level().isClientSide()
+                && entityHitResult.getEntity() instanceof net.minecraft.world.entity.LivingEntity living) {
+            living.addEffect(archerEffect == 1
+                    ? new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 600)
+                    : new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100), this.getOwner());
+        }
+        net.vg.sagittary.feel.SagittaryFeel.impact(this, true);
     }
 
     @Override
@@ -301,6 +314,9 @@ public class ComponentArrowEntity extends AbstractArrow {
         if (!shouldContinue) {
             // Normal settling - call super to let vanilla handle it
             super.onHitBlock(blockHitResult);
+            // Target blocks read the tip; copper tips conduct through lightning rods.
+            net.vg.sagittary.feel.SagittaryFeel.blockHit(this, blockHitResult);
+            net.vg.sagittary.feel.SagittaryFeel.impact(this, false);
         }
 
         // Apply additional block hit effects (particles, sounds, etc.)

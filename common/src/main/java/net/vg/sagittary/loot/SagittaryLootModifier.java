@@ -20,6 +20,9 @@ public class SagittaryLootModifier {
         *///? } else {
         LootEvent.MODIFY_LOOT_TABLE.register((key, context, builtin) -> {
         //? }
+            // Component arrows in chests, archer drops.
+            ArrowLoot.modify(ArrowLoot.id(key), context);
+
             // Compound Bow in Trial Chambers reward chests
             if (isTrialChambersReward(key)) {
                 context.addPool(LootPool.lootPool()
@@ -52,11 +55,11 @@ public class SagittaryLootModifier {
     }
 
     //? if >=26.3 {
-    /*private static net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider> oneRoll() {
+    /*static net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider> oneRoll() {
         return net.minecraft.core.Holder.direct(new net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue(1));
     }
     *///? } else {
-    private static ConstantValue oneRoll() { return ConstantValue.exactly(1); }
+    static ConstantValue oneRoll() { return ConstantValue.exactly(1); }
     //? }
 
     private static boolean isTrialChambersReward(Object key) {

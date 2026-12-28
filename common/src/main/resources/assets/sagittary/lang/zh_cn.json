@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "紫水晶箭",
   "item.sagittary.component_arrow": "组件箭",
+  "entity.sagittary.component_arrow": "组件箭",
   "item.sagittary.component_arrow.flint": "燧石箭",
   "item.sagittary.component_arrow.amethyst": "紫水晶箭",
   "item.sagittary.component_arrow.copper": "铜箭",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "箭头",
   "tooltip.sagittary.shaft": "箭杆",
   "tooltip.sagittary.fletching": "箭羽",
+  "tooltip.sagittary.target_signal": "标靶信号：%s",
   "container.sagittary.fletching_table": "制箭台",
   "component.sagittary.flint_tip": "燧石箭头",
   "component.sagittary.amethyst_tip": "紫水晶箭头",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "技高一筹",
   "advancement.sagittary.diamond.description": "制作钻石箭",
   "advancement.sagittary.echo_shard.title": "深处的回响",
-  "advancement.sagittary.echo_shard.description": "制作回响碎片箭"
+  "advancement.sagittary.echo_shard.description": "制作回响碎片箭",
+  "config.jade.plugin_sagittary.arrow_parts": "箭矢部件"
 }

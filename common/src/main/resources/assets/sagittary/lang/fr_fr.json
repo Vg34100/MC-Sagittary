@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "Flèche en améthyste",
   "item.sagittary.component_arrow": "Flèche à composants",
+  "entity.sagittary.component_arrow": "Flèche à composants",
   "item.sagittary.component_arrow.flint": "Flèche en silex",
   "item.sagittary.component_arrow.amethyst": "Flèche en améthyste",
   "item.sagittary.component_arrow.copper": "Flèche en cuivre",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "Pointe",
   "tooltip.sagittary.shaft": "Fût",
   "tooltip.sagittary.fletching": "Empennage",
+  "tooltip.sagittary.target_signal": "Signal sur cible : %s",
   "container.sagittary.fletching_table": "Table d'archerie",
   "component.sagittary.flint_tip": "Pointe en silex",
   "component.sagittary.amethyst_tip": "Pointe en améthyste",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "Une taille au-dessus",
   "advancement.sagittary.diamond.description": "Fabriquer une flèche en diamant",
   "advancement.sagittary.echo_shard.title": "Échos des profondeurs",
-  "advancement.sagittary.echo_shard.description": "Fabriquer une flèche en éclat d'écho"
+  "advancement.sagittary.echo_shard.description": "Fabriquer une flèche en éclat d'écho",
+  "config.jade.plugin_sagittary.arrow_parts": "Pièces de la flèche"
 }

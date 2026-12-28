@@ -25,6 +25,9 @@
     ],
     "jei_mod_plugin": [
       "net.vg.sagittary.compat.jei.SagittaryJeiPlugin"
+    ],
+    "jade": [
+      "net.vg.sagittary.compat.jade.SagittaryJadePlugin"
     ]
   },
   "mixins": [
@@ -41,7 +44,8 @@
   "suggests": {
     "jei": "*",
     "${trinkets_mod_id}": "*",
-    "spelunkery": "*"
+    "spelunkery": "*",
+    "jade": "*"
   },
   "breaks": {
   }

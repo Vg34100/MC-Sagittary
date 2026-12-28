@@ -47,6 +47,10 @@ ext.configureDevIntegrations = { Properties matrix, boolean legacy ->
         }
         dependencies.add(runtime, "${module}:${matrix.trinkets_dev_version}")
     }
+    if (option('jade_dev', 'true').toBoolean() && matrix.getProperty('jade_version')) {
+        // Same pin the optional Jade tooltip compiles against.
+        dependencies.add(runtime, "maven.modrinth:jade:${matrix.jade_version}")
+    }
     if (!option('spelunkery_dev', 'true').toBoolean()) return
 
     def configuredRoot = option('spelunkery_dev_root', System.getenv('SPELUNKERY_DEV_ROOT') ?: '../spelunkery')

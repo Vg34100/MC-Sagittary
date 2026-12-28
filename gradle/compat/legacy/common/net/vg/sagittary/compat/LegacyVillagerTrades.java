@@ -12,6 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
 //? }
 import net.minecraft.world.item.trading.MerchantOffer;
+import net.vg.sagittary.component.ArrowParts;
+import net.vg.sagittary.item.ComponentArrowItem;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -23,11 +25,18 @@ public final class LegacyVillagerTrades {
     private LegacyVillagerTrades() {}
 
     public static void register() {
+        register("copper_arrows", 2);
+        register("glowstone_arrows", 3);
+        register("amethyst_arrows", 4);
+        register("hunter_quiver_upgrade", 5);
+    }
+
+    private static void register(String name, int level) {
         try (var input = Objects.requireNonNull(LegacyVillagerTrades.class.getResourceAsStream(
-                "/data/sagittary/villager_trade/hunter_quiver_upgrade.json"));
+                "/data/sagittary/villager_trade/" + name + ".json"));
              var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
             var trade = JsonParser.parseReader(reader).getAsJsonObject();
-            TradeRegistry.registerVillagerTrade(VillagerProfession.FLETCHER, 5, (entity, random) -> {
+            TradeRegistry.registerVillagerTrade(VillagerProfession.FLETCHER, level, (entity, random) -> {
                 var wants = trade.getAsJsonObject("wants");
                 var additional = trade.getAsJsonObject("additional_wants");
                 var gives = trade.getAsJsonObject("gives");
@@ -38,13 +47,25 @@ public final class LegacyVillagerTrades {
                 /*return new MerchantOffer(new ItemStack(item(wants), wants.get("count").getAsInt()),
                         new ItemStack(item(additional), additional.get("count").getAsInt()),
                 *///? }
-                        new ItemStack(item(gives), gives.get("count").getAsInt()),
+                        result(gives),
                         trade.get("max_uses").getAsInt(), trade.get("xp").getAsInt(),
                         trade.get("reputation_discount").getAsFloat());
             });
         } catch (java.io.IOException exception) {
-            throw new IllegalStateException("Cannot load Sagittary's legacy fletcher trade", exception);
+            throw new IllegalStateException("Cannot load Sagittary's legacy fletcher trade " + name, exception);
         }
+    }
+
+    /** The given stack; Sagittary arrow parts are applied through the item so 1.20.1 NBT matches too. */
+    private static ItemStack result(JsonObject gives) {
+        ItemStack stack = new ItemStack(item(gives), gives.get("count").getAsInt());
+        var components = gives.getAsJsonObject("components");
+        if (components != null && components.has("sagittary:arrow_parts")) {
+            var parts = components.getAsJsonObject("sagittary:arrow_parts");
+            ComponentArrowItem.setArrowPartsOnStack(stack, new ArrowParts(parts.get("tip").getAsString(),
+                    parts.get("shaft").getAsString(), parts.get("fletching").getAsString()));
+        }
+        return stack;
     }
 
     private static Item item(JsonObject cost) {

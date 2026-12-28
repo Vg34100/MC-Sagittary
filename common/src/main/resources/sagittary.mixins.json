@@ -15,7 +15,10 @@
     "AbstractArrowAccessor",
     "AbstractArrowRecoveryMixin",
     "PlayerProjectileMixin",
-    "ProjectileWeaponItemMixin"
+    "ProjectileWeaponItemMixin",
+    "MonsterProjectileMixin",
+    "PiglinBarterMixin",
+    "FishingTreasureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

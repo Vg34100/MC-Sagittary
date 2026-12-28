@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "Ametystowa strzała",
   "item.sagittary.component_arrow": "Strzała składana",
+  "entity.sagittary.component_arrow": "Strzała składana",
   "item.sagittary.component_arrow.flint": "Krzemienna strzała",
   "item.sagittary.component_arrow.amethyst": "Ametystowa strzała",
   "item.sagittary.component_arrow.copper": "Miedziana strzała",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "Grot",
   "tooltip.sagittary.shaft": "Promień",
   "tooltip.sagittary.fletching": "Lotki",
+  "tooltip.sagittary.target_signal": "Sygnał tarczy: %s",
   "container.sagittary.fletching_table": "Stół łuczarski",
   "component.sagittary.flint_tip": "Krzemienny grot",
   "component.sagittary.amethyst_tip": "Ametystowy grot",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "Klasa wyżej",
   "advancement.sagittary.diamond.description": "Wytwórz diamentową strzałę",
   "advancement.sagittary.echo_shard.title": "Echa głębin",
-  "advancement.sagittary.echo_shard.description": "Wytwórz strzałę z odłamka echa"
+  "advancement.sagittary.echo_shard.description": "Wytwórz strzałę z odłamka echa",
+  "config.jade.plugin_sagittary.arrow_parts": "Części strzały"
 }

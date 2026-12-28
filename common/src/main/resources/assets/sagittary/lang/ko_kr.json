@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "자수정 화살",
   "item.sagittary.component_arrow": "조립 화살",
+  "entity.sagittary.component_arrow": "조립 화살",
   "item.sagittary.component_arrow.flint": "부싯돌 화살",
   "item.sagittary.component_arrow.amethyst": "자수정 화살",
   "item.sagittary.component_arrow.copper": "구리 화살",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "화살촉",
   "tooltip.sagittary.shaft": "화살대",
   "tooltip.sagittary.fletching": "깃",
+  "tooltip.sagittary.target_signal": "과녁 신호: %s",
   "container.sagittary.fletching_table": "화살 작업대",
   "component.sagittary.flint_tip": "부싯돌 화살촉",
   "component.sagittary.amethyst_tip": "자수정 화살촉",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "한 수 위",
   "advancement.sagittary.diamond.description": "다이아몬드 화살 제작하기",
   "advancement.sagittary.echo_shard.title": "심연의 메아리",
-  "advancement.sagittary.echo_shard.description": "메아리 조각 화살 제작하기"
+  "advancement.sagittary.echo_shard.description": "메아리 조각 화살 제작하기",
+  "config.jade.plugin_sagittary.arrow_parts": "화살 부품"
 }

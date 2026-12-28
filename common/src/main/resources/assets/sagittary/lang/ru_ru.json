@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "Аметистовая стрела",
   "item.sagittary.component_arrow": "Составная стрела",
+  "entity.sagittary.component_arrow": "Составная стрела",
   "item.sagittary.component_arrow.flint": "Кремнёвая стрела",
   "item.sagittary.component_arrow.amethyst": "Аметистовая стрела",
   "item.sagittary.component_arrow.copper": "Медная стрела",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "Наконечник",
   "tooltip.sagittary.shaft": "Древко",
   "tooltip.sagittary.fletching": "Оперение",
+  "tooltip.sagittary.target_signal": "Сигнал мишени: %s",
   "container.sagittary.fletching_table": "Стол лучника",
   "component.sagittary.flint_tip": "Кремнёвый наконечник",
   "component.sagittary.amethyst_tip": "Аметистовый наконечник",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "Высший сорт",
   "advancement.sagittary.diamond.description": "Создайте алмазную стрелу",
   "advancement.sagittary.echo_shard.title": "Эхо глубин",
-  "advancement.sagittary.echo_shard.description": "Создайте стрелу из осколка эха"
+  "advancement.sagittary.echo_shard.description": "Создайте стрелу из осколка эха",
+  "config.jade.plugin_sagittary.arrow_parts": "Части стрелы"
 }

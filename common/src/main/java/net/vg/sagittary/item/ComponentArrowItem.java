@@ -75,6 +75,8 @@ public class ComponentArrowItem extends ArrowItem {
         consumer.accept(Component.translatable("tooltip.sagittary.tip").append(": ").append(tip.getDisplayName()));
         consumer.accept(Component.translatable("tooltip.sagittary.shaft").append(": ").append(shaft.getDisplayName()));
         consumer.accept(Component.translatable("tooltip.sagittary.fletching").append(": ").append(fletching.getDisplayName()));
+        consumer.accept(Component.translatable("tooltip.sagittary.target_signal",
+                net.vg.sagittary.feel.SagittaryFeel.targetSignal(tip)).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
     }
     
     public static ItemStack createComponentArrow(ArrowComponent tip, ArrowComponent shaft, ArrowComponent fletching) {
@@ -132,7 +134,8 @@ public class ComponentArrowItem extends ArrowItem {
         return getArrowPartsFromStack(stack).getFletchingComponent();
     }
 
-    private static int getModelData(ArrowParts parts) {
+    /** Model index (custom model data) for these parts; usable before item components are bound. */
+    public static int getModelData(ArrowParts parts) {
         // Tips: vanilla materials (0-9), then Spelunkery materials (10-15).
         int tipIndex = switch (parts.getTipComponent()) {
             case FLINT_TIP -> 0;
