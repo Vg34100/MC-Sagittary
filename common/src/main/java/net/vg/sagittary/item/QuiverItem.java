@@ -496,6 +496,7 @@ public class QuiverItem extends Item {
         if (!quiver.isEmpty()) {
             ItemStack removed = removeOneArrow(quiver);
             if (!removed.isEmpty()) {
+                net.vg.sagittary.feel.SagittaryFeel.quiverDraw(player);
                 return true;
             }
         }
@@ -617,6 +618,7 @@ public class QuiverItem extends Item {
 
     private void playInsertSound(Entity entity) {
         entity.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 0.8F + entity.level().getRandom().nextFloat() * 0.4F);
+        net.vg.sagittary.feel.SagittaryFeel.quiverInsert(entity);
     }
 
     private void playDropSound(Entity entity) {

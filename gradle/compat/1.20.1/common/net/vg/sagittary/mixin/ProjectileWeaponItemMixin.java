@@ -19,6 +19,7 @@ public class ProjectileWeaponItemMixin {
             ItemStack quiver = QuiverItem.findQuiverWithArrows(player);
             if (!quiver.isEmpty() && ItemStack.isSameItemSameTags(ammo, QuiverItem.peekArrow(quiver))) {
                 if (!level.isClientSide) QuiverItem.removeOneArrow(quiver);
+                net.vg.sagittary.feel.SagittaryFeel.quiverDraw(player);
                 return;
             }
         }

@@ -42,6 +42,7 @@ public class ProjectileWeaponItemMixin {
         }
 
         // This arrow is from the quiver - consume from quiver instead
+        net.vg.sagittary.feel.SagittaryFeel.quiverDraw(player);
         if (!isCreative && !player.hasInfiniteMaterials()) {
             QuiverItem.removeOneArrow(quiver);
         }

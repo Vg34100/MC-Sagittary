@@ -85,6 +85,23 @@ public class SagittaryClient {
             *///? }
         }
         ClientGuiEvent.RENDER_HUD.register(SagittaryClient::renderQuiverSelector);
+        dev.architectury.event.events.client.ClientTickEvent.CLIENT_POST.register(SagittaryClient::drawClick);
+    }
+
+    private static boolean fullyDrawn;
+
+    /** A soft string click the moment a bow reaches full draw (vanilla bows and Sagittary's). */
+    private static void drawClick(Minecraft minecraft) {
+        var player = minecraft.player;
+        boolean drawn = player != null && player.isUsingItem()
+                && player.getUseItem().getItem() instanceof net.minecraft.world.item.BowItem
+                && player.getTicksUsingItem() >= 20;
+        if (drawn && !fullyDrawn && minecraft.level != null) {
+            minecraft.level.playLocalSound(player.getX(), player.getEyeY(), player.getZ(),
+                    net.minecraft.sounds.SoundEvents.TRIPWIRE_CLICK_ON, net.minecraft.sounds.SoundSource.PLAYERS,
+                    0.6F, 1.7F, false);
+        }
+        fullyDrawn = drawn;
     }
 
     /** @return true when the scroll was consumed by the quiver selector. */

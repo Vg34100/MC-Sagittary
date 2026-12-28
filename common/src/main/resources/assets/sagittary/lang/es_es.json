@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "Flecha de amatista",
   "item.sagittary.component_arrow": "Flecha de componentes",
+  "entity.sagittary.component_arrow": "Flecha de componentes",
   "item.sagittary.component_arrow.flint": "Flecha de pedernal",
   "item.sagittary.component_arrow.amethyst": "Flecha de amatista",
   "item.sagittary.component_arrow.copper": "Flecha de cobre",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "Punta",
   "tooltip.sagittary.shaft": "Astil",
   "tooltip.sagittary.fletching": "Emplumado",
+  "tooltip.sagittary.target_signal": "Señal en diana: %s",
   "container.sagittary.fletching_table": "Mesa de flechas",
   "component.sagittary.flint_tip": "Punta de pedernal",
   "component.sagittary.amethyst_tip": "Punta de amatista",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "Un corte por encima",
   "advancement.sagittary.diamond.description": "Fabrica una flecha de diamante",
   "advancement.sagittary.echo_shard.title": "Ecos de las profundidades",
-  "advancement.sagittary.echo_shard.description": "Fabrica una flecha de fragmento resonante"
+  "advancement.sagittary.echo_shard.description": "Fabrica una flecha de fragmento resonante",
+  "config.jade.plugin_sagittary.arrow_parts": "Partes de la flecha"
 }

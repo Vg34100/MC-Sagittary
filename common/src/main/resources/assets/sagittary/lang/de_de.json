@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "Amethystpfeil",
   "item.sagittary.component_arrow": "Komponentenpfeil",
+  "entity.sagittary.component_arrow": "Komponentenpfeil",
   "item.sagittary.component_arrow.flint": "Feuersteinpfeil",
   "item.sagittary.component_arrow.amethyst": "Amethystpfeil",
   "item.sagittary.component_arrow.copper": "Kupferpfeil",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "Spitze",
   "tooltip.sagittary.shaft": "Schaft",
   "tooltip.sagittary.fletching": "Befiederung",
+  "tooltip.sagittary.target_signal": "Zielblock-Signal: %s",
   "container.sagittary.fletching_table": "Bognertisch",
   "component.sagittary.flint_tip": "Feuersteinspitze",
   "component.sagittary.amethyst_tip": "Amethystspitze",
@@ -154,5 +156,6 @@
   "advancement.sagittary.diamond.title": "Eine Klasse für sich",
   "advancement.sagittary.diamond.description": "Stelle einen Diamantpfeil her",
   "advancement.sagittary.echo_shard.title": "Echos der Tiefe",
-  "advancement.sagittary.echo_shard.description": "Stelle einen Echoscherbenpfeil her"
+  "advancement.sagittary.echo_shard.description": "Stelle einen Echoscherbenpfeil her",
+  "config.jade.plugin_sagittary.arrow_parts": "Pfeilteile"
 }

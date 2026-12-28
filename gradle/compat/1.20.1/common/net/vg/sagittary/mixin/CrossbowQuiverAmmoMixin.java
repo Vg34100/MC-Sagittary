@@ -16,6 +16,7 @@ public class CrossbowQuiverAmmoMixin {
         if (shooter instanceof Player player) {
             ItemStack quiver = QuiverItem.findQuiverWithArrows(player);
             if (!quiver.isEmpty() && ItemStack.isSameItemSameTags(ammo, QuiverItem.peekArrow(quiver))) {
+                net.vg.sagittary.feel.SagittaryFeel.quiverDraw(player);
                 return QuiverItem.removeOneArrow(quiver);
             }
         }

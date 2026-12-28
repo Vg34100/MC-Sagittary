@@ -2,6 +2,7 @@
   "itemGroup.sagittary": "Sagittary",
   "item.sagittary.amethyst_arrow": "Amethyst Arrow",
   "item.sagittary.component_arrow": "Component Arrow",
+  "entity.sagittary.component_arrow": "Component Arrow",
   "item.sagittary.component_arrow.flint": "Flint Arrow",
   "item.sagittary.component_arrow.amethyst": "Amethyst Arrow",
   "item.sagittary.component_arrow.copper": "Copper Arrow",
@@ -22,6 +23,7 @@
   "tooltip.sagittary.tip": "Tip",
   "tooltip.sagittary.shaft": "Shaft",
   "tooltip.sagittary.fletching": "Fletching",
+  "tooltip.sagittary.target_signal": "Target signal: %s",
   "container.sagittary.fletching_table": "Fletching Table",
   "component.sagittary.flint_tip": "Flint Tip",
   "component.sagittary.amethyst_tip": "Amethyst Tip",
@@ -159,5 +161,6 @@
   "advancement.sagittary.diamond.title": "A Cut Above",
   "advancement.sagittary.diamond.description": "Craft a Diamond Arrow",
   "advancement.sagittary.echo_shard.title": "Echoes of the Deep",
-  "advancement.sagittary.echo_shard.description": "Craft an Echo Shard Arrow"
+  "advancement.sagittary.echo_shard.description": "Craft an Echo Shard Arrow",
+  "config.jade.plugin_sagittary.arrow_parts": "Arrow Parts"
 }
