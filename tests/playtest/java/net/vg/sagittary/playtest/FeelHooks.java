@@ -62,21 +62,24 @@ public final class FeelHooks {
         String result = onServer(mc, () -> {
             StringBuilder out = new StringBuilder();
             boolean all = true;
+            // Merchant + the "offers" field by name: the villager classes moved package in 26.1.
             for (Entity e : level(mc).getEntities((Entity) null, new AABB(pos(a, 0)).inflate(r),
-                    v -> v instanceof net.minecraft.world.entity.npc.villager.Villager)) {
-                var villager = (net.minecraft.world.entity.npc.villager.Villager) e;
+                    v -> v instanceof net.minecraft.world.item.trading.Merchant && !(v instanceof net.minecraft.world.entity.player.Player))) {
+                var merchant = (net.minecraft.world.item.trading.Merchant) e;
                 int rolls = 0;
                 String found = null;
                 try {
-                    java.lang.reflect.Field f = net.minecraft.world.entity.npc.villager.AbstractVillager.class.getDeclaredField("offers");
-                    f.setAccessible(true);
+                    java.lang.reflect.Field f = field(e.getClass(), "offers");
                     while (rolls < 300 && found == null) {
                         rolls++;
-                        f.set(villager, null);
-                        for (var offer : villager.getOffers()) {
+                        f.set(e, null);
+                        for (var offer : merchant.getOffers()) {
                             if (offer.getResult().getItem() instanceof ComponentArrowItem) {
+                                var parts = ComponentArrowItem.getArrowPartsFromStack(offer.getResult());
                                 found = offer.getCostA().getCount() + " " + BuiltInRegistries.ITEM.getKey(offer.getCostA().getItem()).getPath()
-                                        + " -> " + offer.getResult().getCount() + " " + offer.getResult().getHoverName().getString();
+                                        + " + " + offer.getCostB().getCount() + " " + BuiltInRegistries.ITEM.getKey(offer.getCostB().getItem()).getPath()
+                                        + " -> " + offer.getResult().getCount() + " " + offer.getResult().getHoverName().getString()
+                                        + " (" + parts.tip() + "/" + parts.shaft() + "/" + parts.fletching() + ")";
                             }
                         }
                     }
@@ -84,13 +87,100 @@ public final class FeelHooks {
                     throw new IllegalStateException(ex);
                 }
                 all &= found != null;
-                out.append(" [level ").append(villager.getVillagerData().level()).append(": ")
-                        .append(found == null ? "none" : found).append(" after ").append(rolls).append(" rolls]");
+                out.append(" [").append(found == null ? "none" : found).append(" after ").append(rolls).append(" rolls]");
             }
             return (all ? "OK" : "MISSING") + out;
         });
-        Playtest.note("fletcher sagittary trades:" + result.substring(result.indexOf(' ')));
+        Playtest.note("fletcher sagittary trades " + args.trim() + ":" + result.substring(result.indexOf(' ')));
         return result.startsWith("OK");
+    }
+
+    private static java.lang.reflect.Field field(Class<?> type, String name) throws NoSuchFieldException {
+        for (Class<?> c = type; c != null; c = c.getSuperclass()) {
+            try {
+                java.lang.reflect.Field f = c.getDeclaredField(name);
+                f.setAccessible(true);
+                return f;
+            } catch (NoSuchFieldException ignored) {
+            }
+        }
+        throw new NoSuchFieldException(name);
+    }
+
+    private static net.minecraft.server.level.ServerPlayer serverPlayer(Minecraft mc) {
+        return mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+    }
+
+    /** expect ...#bite : (polled by waitfor) the player's bobber has a fish on it right now (server "nibble" &gt; 0). */
+    public static boolean bite(Minecraft mc, String args) {
+        return onServer(mc, () -> {
+            var hook = serverPlayer(mc).fishing;
+            if (hook == null) return false;
+            try {
+                return field(hook.getClass(), "nibble").getInt(hook) > 0;
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+        });
+    }
+
+    /** expect ...#bobber : the player has a bobber out; logs whether it counts as open water (needed for treasure arrows). */
+    public static boolean bobber(Minecraft mc, String args) {
+        String line = onServer(mc, () -> {
+            var hook = serverPlayer(mc).fishing;
+            return hook == null ? null : "bobber in water " + hook.isInWater() + ", open water " + hook.isOpenWaterFishing()
+                    + ", player luck " + serverPlayer(mc).getLuck();
+        });
+        Playtest.note(line == null ? "no bobber out" : line);
+        return line != null;
+    }
+
+    /** expect ...#treasureOdds N : always true, logs what N rolls of the fishing treasure pick give (both kinds must show). */
+    public static boolean treasureOdds(Minecraft mc, String args) {
+        int n = Integer.parseInt(args.trim());
+        Map<String, Integer> counts = onServer(mc, () -> {
+            Map<String, Integer> found = new TreeMap<>();
+            var random = level(mc).getRandom();
+            for (int i = 0; i < n; i++) {
+                var stack = net.vg.sagittary.loot.VanillaSources.fishingTreasure(random);
+                var p = ComponentArrowItem.getArrowPartsFromStack(stack);
+                found.merge(p.tip() + "/" + p.shaft() + "/" + p.fletching() + " x" + stack.getCount(), 1, Integer::sum);
+            }
+            return found;
+        });
+        Playtest.note(n + " treasure rolls: " + counts);
+        return true;
+    }
+
+    /** expect ...#archerFlags : always true, logs the stray/bogged effect flag on their component arrows (1 slowness, 2 poison). */
+    public static boolean archerFlags(Minecraft mc, String args) {
+        Map<String, String> flags = onServer(mc, () -> {
+            Map<String, String> found = new TreeMap<>();
+            for (Entity e : level(mc).getAllEntities()) {
+                if (e instanceof ComponentArrowEntity arrow && arrow.getOwner() != null) {
+                    try {
+                        found.put(BuiltInRegistries.ENTITY_TYPE.getKey(arrow.getOwner().getType()).getPath(),
+                                "archerEffect=" + field(ComponentArrowEntity.class, "archerEffect").getInt(arrow));
+                    } catch (ReflectiveOperationException ex) {
+                        throw new IllegalStateException(ex);
+                    }
+                }
+            }
+            return found;
+        });
+        Playtest.note("archer arrow flags: " + flags);
+        return true;
+    }
+
+    /** expect ...#effects : always true, logs the player's active effects. */
+    public static boolean effects(Minecraft mc, String args) {
+        String line = onServer(mc, () -> {
+            StringBuilder out = new StringBuilder();
+            for (var effect : serverPlayer(mc).getActiveEffects()) out.append(effect.getDescriptionId()).append(' ');
+            return out.toString();
+        });
+        Playtest.note(args.trim() + " player effects: " + line);
+        return true;
     }
 
     /** expect ...#lightning X Y Z R : always true, logs lightning bolts within R blocks. */
@@ -112,13 +202,26 @@ public final class FeelHooks {
             for (Entity e : level(mc).getAllEntities()) {
                 if (e instanceof ComponentArrowEntity arrow && arrow.getOwner() != null) {
                     String owner = BuiltInRegistries.ENTITY_TYPE.getKey(arrow.getOwner().getType()).getPath();
+                    int flag;
+                    try {
+                        flag = field(ComponentArrowEntity.class, "archerEffect").getInt(arrow);
+                    } catch (ReflectiveOperationException ex) {
+                        throw new IllegalStateException(ex);
+                    }
+                    if (!found.containsKey(owner)) Playtest.note("first component arrow from " + owner);
                     found.put(owner, arrow.getTipComponent().getMaterialName() + "/" + arrow.getShaftComponent().getMaterialName()
-                            + "/" + arrow.getFletchingComponent().getMaterialName());
+                            + "/" + arrow.getFletchingComponent().getMaterialName() + " archerEffect=" + flag);
                 }
             }
             return found;
         });
-        boolean all = seen.keySet().containsAll(java.util.List.of("skeleton", "stray", "bogged", "pillager"));
+        var wanted = args.trim().isEmpty() ? java.util.List.of("skeleton", "stray", "bogged", "pillager")
+                : java.util.List.of(args.trim().split("\\s+"));
+        // Only archers this version has (no bogged before 1.21).
+        var known = new java.util.HashSet<String>();
+        for (var key : BuiltInRegistries.ENTITY_TYPE.keySet()) known.add(key.toString());
+        wanted = wanted.stream().filter(id -> known.contains("minecraft:" + id)).toList();
+        boolean all = seen.keySet().containsAll(wanted);
         if (all) Playtest.note("mob component arrows: " + seen);
         return all;
     }
@@ -155,6 +258,17 @@ public final class FeelHooks {
         return true;
     }
 
+    /** expect ...#carries TIP... : the player carries Sagittary arrows with at least one of these tips. */
+    public static boolean carries(Minecraft mc, String args) {
+        var tips = java.util.List.of(args.trim().split("\\s+"));
+        var inv = mc.player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            var stack = inv.getItem(i);
+            if (stack.getItem() instanceof ComponentArrowItem && tips.contains(ComponentArrowItem.getArrowPartsFromStack(stack).tip())) return true;
+        }
+        return false;
+    }
+
     /** expect ...#barter X Y Z R : always true, logs component arrow item stacks lying within R blocks. */
     public static boolean barter(Minecraft mc, String args) {
         String[] a = args.trim().split("\\s+");
@@ -189,6 +303,18 @@ public final class FeelHooks {
 
     /** expect ...#sprintDone : the server finished a /tick sprint. */
     public static boolean sprintDone(Minecraft mc, String args) {
+        //#if >=1.21
         return !onServer(mc, () -> mc.getSingleplayerServer().tickRateManager().isSprinting());
+        //#else
+        //return true;
+        //#endif
+    }
+
+    /** expect ...#barterFound X Y Z R : (polled by waitfor) a stack of Sagittary arrows lies within R blocks. */
+    public static boolean barterFound(Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        double r = Double.parseDouble(a[3]);
+        return onServer(mc, () -> !level(mc).getEntitiesOfClass(ItemEntity.class, new AABB(pos(a, 0)).inflate(r),
+                item -> item.getItem().getItem() instanceof ComponentArrowItem).isEmpty());
     }
 }
