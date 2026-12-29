@@ -1,0 +1,572 @@
+# Sagittary round-three check (all targets): fletch + quiver + bow by real input, target signals, copper/lightning rod,
+# tip impact sounds, Jade, vanilla archers, drops, chest loot, open-water fishing treasure (real catches), fletcher trades, bartering.
+world flat
+wait 80
+run gamerule doDaylightCycle false
+run gamerule advance_time false
+run gamerule doWeatherCycle false
+run gamerule advance_weather false
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule announceAdvancements false
+run gamerule show_advancement_messages false
+run time set 6000
+run weather clear
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run clear @s
+run fill -1 -56 -3 1 -56 1 minecraft:smooth_stone
+run tp @s 0.5 -55 0.5 0 30
+run setblock 0 -55 -2 minecraft:fletching_table
+run setblock 3 -60 9 minecraft:target
+run fill 4 -60 9 18 -60 9 minecraft:redstone_wire
+run setblock -3 -60 9 minecraft:target
+run fill -4 -60 9 -18 -60 9 minecraft:redstone_wire
+run setblock 0 -60 6 minecraft:redstone_lamp
+run setblock 0 -59 6 minecraft:lightning_rod
+run fill -6 -60 14 6 -56 14 minecraft:stone
+run give @s sagittary:quiver
+run give @s minecraft:bow
+run give @s minecraft:copper_ingot 2
+run give @s minecraft:amethyst_shard 1
+run give @s minecraft:stick 8
+run give @s minecraft:feather 8
+wait 20
+hud on
+chat clear
+aim 0.5 -54.5 -1.5
+wait 3
+click right
+wait 10
+expectscreen FletchingTableScreen
+click left @item minecraft:copper_ingot from 4
+click left @slot 0
+click left @item minecraft:stick from 4
+click left @slot 1
+click left @item minecraft:feather from 4
+click left @slot 2
+wait 5
+expectslot 3 sagittary:component_arrow
+move @slot 3
+wait 5
+screenshot fletch_copper
+sounds clear
+hold left.shift
+click left @slot 3
+release left.shift
+wait 5
+heard minecraft:entity.villager.work_fletcher
+click left @item minecraft:amethyst_shard from 4
+click left @slot 0
+wait 5
+hold left.shift
+click left @slot 3
+release left.shift
+wait 5
+screen close
+wait 5
+expect net.vg.sagittary.playtest.FeelHooks#inv crafted
+screen inventory
+wait 10
+click left @slot 36
+sounds clear
+click right @item sagittary:component_arrow
+wait 3
+click right @item sagittary:component_arrow
+wait 3
+heard minecraft:item.armor.equip_leather
+click left @slot 36
+wait 3
+move @slot 36
+wait 5
+screenshot quiver_filled
+screen close
+wait 5
+press key.hotbar.2
+wait 5
+toasts clear
+sounds clear
+aim 3.5 -58.95 9.0
+wait 5
+hold right
+wait 26
+heard minecraft:block.tripwire.click_on
+release right
+wait 12
+expect net.vg.sagittary.playtest.FeelHooks#state shot1
+heard minecraft:item.bundle.remove_one
+heard minecraft:block.note_block.bell
+heard minecraft:block.amethyst_block.chime
+screenshot target_right
+wait 20
+hold key.sagittary.quiver_cycle
+wait 3
+scroll -1
+wait 5
+screenshot quiver_cycle
+release key.sagittary.quiver_cycle
+wait 3
+aim -2.5 -58.9 9.0
+wait 5
+hold right
+wait 26
+release right
+wait 12
+expect net.vg.sagittary.playtest.FeelHooks#state shot2
+toasts clear
+screenshot target_left
+wait 30
+sounds clear
+aim 0.5 -58.6 6.5
+wait 5
+hold right
+wait 26
+release right
+wait 6
+expect net.vg.sagittary.playtest.FeelHooks#state rod_clear
+heard minecraft:entity.lightning_bolt.impact
+screenshot rod_conduct
+wait 30
+run gamerule advance_weather true
+run gamerule doWeatherCycle true
+run weather thunder
+wait 320
+hold right
+wait 26
+release right
+wait 5
+expect net.vg.sagittary.playtest.FeelHooks#state rod_storm
+expect net.vg.sagittary.playtest.FeelHooks#lightning 0 -59 6 6
+screenshot rod_lightning
+wait 30
+run weather clear
+run gamerule advance_weather false
+run gamerule doWeatherCycle false
+# iron tip on a blaze rod shaft (given; two syntaxes, one fails per version): anvil ping + fire whoosh, sparks on stone
+run clear @s sagittary:quiver
+run give @s sagittary:component_arrow[sagittary:arrow_parts={tip:"iron",shaft:"blaze_rod",fletching:"feather"}] 4
+run give @s sagittary:component_arrow{"sagittary:arrow_parts":{tip:"iron",shaft:"blaze_rod",fletching:"feather"}} 4
+wait 10
+expect net.vg.sagittary.playtest.FeelHooks#inv iron_blaze_given
+sounds clear
+aim 0.5 -57.5 14.0
+wait 5
+hold right
+wait 26
+release right
+wait 8
+heard minecraft:block.anvil.land
+heard minecraft:item.firecharge.use
+screenshot iron_sparks
+wait 20
+run tp @s 0.5 -60 3.5 0 0
+wait 10
+aim @entity sagittary:component_arrow 5
+wait 20
+toasts clear
+screenshot jade_arrow
+expect net.vg.sagittary.playtest.FeelHooks#report range
+run kill @e[type=minecraft:item]
+run kill @e[type=sagittary:component_arrow]
+run clear @s
+# vanilla archers (summoned; they pick up their usual weapon). No bogged before 1.21.
+run difficulty normal
+run time set 18000
+run effect give @s minecraft:regeneration infinite 3 true
+run summon minecraft:skeleton 200.5 -60 212.5 {PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:bow",Count:1b,count:1},{}],equipment:{mainhand:{id:"minecraft:bow",count:1}}}
+run summon minecraft:stray 212.5 -60 200.5 {PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:bow",Count:1b,count:1},{}],equipment:{mainhand:{id:"minecraft:bow",count:1}}}
+run summon minecraft:bogged 188.5 -60 200.5 {PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:bow",Count:1b,count:1},{}],equipment:{mainhand:{id:"minecraft:bow",count:1}}}
+run summon minecraft:pillager 200.5 -60 188.5 {PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b,count:1},{}],equipment:{mainhand:{id:"minecraft:crossbow",count:1}}}
+run effect give @e[type=!minecraft:player] minecraft:resistance infinite 4 true
+run effect give @e[type=!minecraft:player] minecraft:fire_resistance infinite 0 true
+run tp @s 200.5 -60 200.5 0 0
+wait 40
+chat clear
+waitfor 7200 net.vg.sagittary.playtest.FeelHooks#archers skeleton stray bogged pillager
+expect net.vg.sagittary.playtest.FeelHooks#report archers
+expect net.vg.sagittary.playtest.FeelHooks#archerFlags
+expect net.vg.sagittary.playtest.FeelHooks#effects archers
+screenshot archers
+run gamemode creative
+run clear @s
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:skeleton,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:stray,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:bogged,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+run loot give @s kill @e[type=minecraft:pillager,limit=1]
+wait 5
+expect net.vg.sagittary.playtest.FeelHooks#inv archer_drops_x25_each
+run kill @e[type=!minecraft:player]
+run effect clear @s minecraft:slowness
+run effect clear @s minecraft:poison
+run clear @s
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/pillager_outpost
+wait 3
+expect net.vg.sagittary.playtest.FeelHooks#inv chests/pillager_outpost_x6
+run clear @s
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/simple_dungeon
+wait 3
+expect net.vg.sagittary.playtest.FeelHooks#inv chests/simple_dungeon_x6
+run clear @s
+run loot give @s loot minecraft:chests/trial_chambers/corridor
+run loot give @s loot minecraft:chests/trial_chambers/corridor
+run loot give @s loot minecraft:chests/trial_chambers/corridor
+run loot give @s loot minecraft:chests/trial_chambers/corridor
+run loot give @s loot minecraft:chests/trial_chambers/corridor
+run loot give @s loot minecraft:chests/trial_chambers/corridor
+wait 3
+expect net.vg.sagittary.playtest.FeelHooks#inv chests/trial_chambers/corridor_x6
+run clear @s
+run loot give @s loot minecraft:chests/trial_chambers/supply
+run loot give @s loot minecraft:chests/trial_chambers/supply
+run loot give @s loot minecraft:chests/trial_chambers/supply
+run loot give @s loot minecraft:chests/trial_chambers/supply
+run loot give @s loot minecraft:chests/trial_chambers/supply
+run loot give @s loot minecraft:chests/trial_chambers/supply
+wait 3
+expect net.vg.sagittary.playtest.FeelHooks#inv chests/trial_chambers/supply_x6
+run clear @s
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+wait 3
+expect net.vg.sagittary.playtest.FeelHooks#inv chests/abandoned_mineshaft_x6
+run clear @s
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+wait 3
+expect net.vg.sagittary.playtest.FeelHooks#inv chests/village/village_fletcher_x8
+run clear @s
+run tp @s 500.5 -60 495.5
+wait 20
+run fill 495 -61 495 505 -61 505 minecraft:stone
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+run loot spawn 500 -59 500 loot minecraft:chests/bastion_other
+wait 10
+expect net.vg.sagittary.playtest.FeelHooks#barter 500 -59 500 6
+run kill @e[type=minecraft:item]
+run clear @s
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/pillager_outpost
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/simple_dungeon
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/abandoned_mineshaft
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run loot give @s loot minecraft:chests/village/village_fletcher
+run gamemode survival
+wait 5
+chat clear
+screen inventory
+wait 10
+move @item sagittary:component_arrow
+toasts clear
+wait 5
+screenshot loot_inventory
+screen close
+wait 5
+# open-water fishing: luck 49 (Luck effect) makes the 2% treasure roll certain, Lure III for quick bites. Real casts and reels.
+run time set 6000
+run clear @s
+run fill 590 -63 590 602 -61 602 minecraft:water
+run fill 594 -61 586 598 -61 589 minecraft:smooth_stone
+run tp @s 596.5 -60 588.5 0 30
+run give @s minecraft:fishing_rod
+run give @s minecraft:bow
+wait 10
+press key.hotbar.1
+wait 3
+run enchant @s minecraft:lure 3
+run effect give @s minecraft:luck infinite 48 true
+wait 20
+expect net.vg.sagittary.playtest.FeelHooks#treasureOdds 1000
+chat clear
+film start fishing 30
+aim 596.5 -61 597.5
+wait 5
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#bobber
+waitfor 1600 net.vg.sagittary.playtest.FeelHooks#bite
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#inv catch_1
+screenshot fishing_catch
+aim 596.5 -61 597.5
+wait 5
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#bobber
+waitfor 1600 net.vg.sagittary.playtest.FeelHooks#bite
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#inv catch_2
+aim 596.5 -61 597.5
+wait 5
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#bobber
+waitfor 1600 net.vg.sagittary.playtest.FeelHooks#bite
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#inv catch_3
+aim 596.5 -61 597.5
+wait 5
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#bobber
+waitfor 1600 net.vg.sagittary.playtest.FeelHooks#bite
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#inv catch_4
+aim 596.5 -61 597.5
+wait 5
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#bobber
+waitfor 1600 net.vg.sagittary.playtest.FeelHooks#bite
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#inv catch_5
+aim 596.5 -61 597.5
+wait 5
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#bobber
+waitfor 1600 net.vg.sagittary.playtest.FeelHooks#bite
+click right
+wait 40
+expect net.vg.sagittary.playtest.FeelHooks#inv catch_6
+film stop
+expect net.vg.sagittary.playtest.FeelHooks#carries diamond echo_shard
+screen inventory
+wait 10
+move @item sagittary:component_arrow
+wait 5
+screenshot fishing_inventory
+screen close
+wait 5
+# fire the fished echo arrows: drop the diamond ones first (two syntaxes again)
+run clear @s sagittary:component_arrow[sagittary:arrow_parts={tip:"diamond",shaft:"stick",fletching:"phantom_membrane"}]
+run clear @s sagittary:component_arrow{"sagittary:arrow_parts":{tip:"diamond",shaft:"stick",fletching:"phantom_membrane"}}
+wait 5
+expect net.vg.sagittary.playtest.FeelHooks#inv echo_only
+run fill 594 -60 604 598 -57 604 minecraft:stone
+press key.hotbar.2
+wait 5
+sounds clear
+aim 596.5 -58.5 604.0
+wait 5
+hold right
+wait 26
+release right
+wait 12
+heard minecraft:entity.warden.sonic_boom
+screenshot echo_shot
+wait 10
+run effect clear @s minecraft:luck
+# fletcher trades (data trades on 26.x, LegacyVillagerTrades on 1.20.1-1.21.1)
+run summon minecraft:villager 300.5 -60 305.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],VillagerData:{profession:"minecraft:fletcher",level:2,type:"minecraft:plains"}}
+run tp @s 300.5 -60 302.5 0 0
+wait 20
+expect net.vg.sagittary.playtest.FeelHooks#trades 300 -60 305 2
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+toasts clear
+wait 3
+screenshot fletcher_level_2
+screen close
+wait 5
+run summon minecraft:villager 320.5 -60 305.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],VillagerData:{profession:"minecraft:fletcher",level:3,type:"minecraft:plains"}}
+run tp @s 320.5 -60 302.5 0 0
+wait 20
+expect net.vg.sagittary.playtest.FeelHooks#trades 320 -60 305 2
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+toasts clear
+wait 3
+screenshot fletcher_level_3
+screen close
+wait 5
+run summon minecraft:villager 340.5 -60 305.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],VillagerData:{profession:"minecraft:fletcher",level:4,type:"minecraft:plains"}}
+run tp @s 340.5 -60 302.5 0 0
+wait 20
+expect net.vg.sagittary.playtest.FeelHooks#trades 340 -60 305 2
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+toasts clear
+wait 3
+screenshot fletcher_level_4
+screen close
+wait 5
+run fill 394 -60 394 406 -57 406 minecraft:glass hollow
+run fill 394 -61 394 406 -61 406 minecraft:stone
+run summon minecraft:piglin 396.5 -60 397.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 396.5 -59 397.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run summon minecraft:piglin 396.5 -60 402.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 396.5 -59 402.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run summon minecraft:piglin 399.5 -60 397.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 399.5 -59 397.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run summon minecraft:piglin 399.5 -60 402.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 399.5 -59 402.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run summon minecraft:piglin 402.5 -60 397.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 402.5 -59 397.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run summon minecraft:piglin 402.5 -60 402.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 402.5 -59 402.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run summon minecraft:piglin 405.5 -60 397.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 405.5 -59 397.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run summon minecraft:piglin 405.5 -60 402.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run summon minecraft:item 405.5 -59 402.5 {Item:{id:"minecraft:gold_ingot",count:24,Count:24b}}
+run tp @s 400.5 -52 388.5 0 35
+wait 40
+run tick sprint 6000
+wait 20
+waitfor 6000 net.vg.sagittary.playtest.FeelHooks#barterFound 400 -59 400 7
+expect net.vg.sagittary.playtest.FeelHooks#barter 400 -59 400 7
+aim 400.5 -59.5 403.5
+wait 5
+chat clear
+toasts clear
+wait 3
+screenshot piglins
+quit
