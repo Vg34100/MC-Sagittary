@@ -25,6 +25,11 @@ public final class EchoListener {
 
     public static final int RANGE = 8;
     private static final int COOLDOWN = 40;
+    /**
+     * Where each nearby entity was at this arrow's last check. A server player's old position is reset
+     * after its movement packets arrive, so movement is measured between checks instead.
+     */
+    private static final java.util.Map<ComponentArrowEntity, java.util.Map<Integer, net.minecraft.world.phys.Vec3>> SEEN = new java.util.WeakHashMap<>();
 
     /** Called every tick while the arrow is stuck. */
     public static void tick(ComponentArrowEntity arrow) {
@@ -37,12 +42,20 @@ public final class EchoListener {
         if (listening % 2 != 0) return;
         BlockPos stuck = arrow.stuckBlock();
         if (stuck == null) return;
-        for (LivingEntity source : level.getEntitiesOfClass(LivingEntity.class, arrow.getBoundingBox().inflate(RANGE),
-                e -> e.isAlive() && !e.isSpectator() && !e.isSteppingCarefully() && e.distanceToSqr(e.xo, e.yo, e.zo) > 0.0009)) {
-            if (source.distanceToSqr(arrow) > RANGE * RANGE) continue;
-            trigger(level, arrow, stuck, source);
+        java.util.Map<Integer, net.minecraft.world.phys.Vec3> before = SEEN.getOrDefault(arrow, java.util.Map.of());
+        java.util.Map<Integer, net.minecraft.world.phys.Vec3> now = new java.util.HashMap<>();
+        LivingEntity heard = null;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, arrow.getBoundingBox().inflate(RANGE),
+                e -> e.isAlive() && !e.isSpectator() && e.distanceToSqr(arrow) <= RANGE * RANGE)) {
+            now.put(e.getId(), e.position());
+            net.minecraft.world.phys.Vec3 was = before.get(e.getId());
+            if (heard == null && was != null && !e.isSteppingCarefully() && was.distanceToSqr(e.position()) > 0.0025) heard = e;
+        }
+        SEEN.put(arrow, now);
+        if (heard != null) {
+            trigger(level, arrow, stuck, heard);
             arrow.setEchoCooldown(COOLDOWN);
-            return;
+            SEEN.remove(arrow);
         }
     }
 

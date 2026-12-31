@@ -155,10 +155,24 @@ public final class R4Hooks {
         String[] a = args.trim().split("\\s+");
         int v = onServer(mc, () -> {
             ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
-            var id = net.vg.sagittary.util.ModIds.of(a[0]);
-            return p.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(id));
+            var wanted = net.vg.sagittary.util.ModIds.of(a[0]);
+            // The stat is keyed by the registered Identifier instance, not an equal copy.
+            for (var id : net.minecraft.core.registries.BuiltInRegistries.CUSTOM_STAT)
+                if (id.equals(wanted)) return p.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(id));
+            return -1;
         });
         Playtest.note("stat sagittary:" + a[0] + " = " + v);
         return v >= Integer.parseInt(a[1]);
+    }
+
+    /** expect ...#echo : logs every echo arrow's state (always true). */
+    public static boolean echo(Minecraft mc, String args) {
+        return onServer(mc, () -> {
+            ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            for (var a : level(mc).getEntitiesOfClass(net.vg.sagittary.entity.ComponentArrowEntity.class, new AABB(p.blockPosition()).inflate(32), x -> true))
+                Playtest.note("arrow " + a.getTipComponent() + " at " + a.position() + " ticks=" + a.echoListenTicks() + " stuck=" + a.stuckBlock()
+                        + " cooldown=" + a.echoCooldown() + " player=" + p.position() + " dist=" + Math.sqrt(p.distanceToSqr(a)));
+            return true;
+        });
     }
 }
