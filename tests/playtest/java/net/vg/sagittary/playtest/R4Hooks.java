@@ -175,4 +175,24 @@ public final class R4Hooks {
             return true;
         });
     }
+
+    /**
+     * click left @...#configButton : ModMenu's configure button for the selected mod. 26.3's ModMenu
+     * labels it with modmenu.configure ("Configure..."); older ones draw an unlabelled icon button at the top right of the
+     * details pane. Returns its centre in gui pixels.
+     */
+    public static int[] configButton(Minecraft mc, String args) {
+        net.minecraft.client.gui.screens.Screen screen = Playtest.screen(mc);
+        net.minecraft.client.gui.components.AbstractWidget icon = null;
+        String configure = net.minecraft.client.resources.language.I18n.get("modmenu.configure");
+        for (Object o : screen.children()) {
+            if (!(o instanceof net.minecraft.client.gui.components.AbstractWidget w) || !w.visible) continue;
+            String label = w.getMessage().getString();
+            if (label.equals(configure)) return new int[]{w.getX() + w.getWidth() / 2, w.getY() + w.getHeight() / 2};
+            if (label.isEmpty() && w.getX() > screen.width / 2 && w.getY() < screen.height / 3
+                    && w.getWidth() <= 24 && (icon == null || w.getX() > icon.getX())) icon = w;
+        }
+        if (icon == null) throw new IllegalStateException("no ModMenu configure button");
+        return new int[]{icon.getX() + icon.getWidth() / 2, icon.getY() + icon.getHeight() / 2};
+    }
 }

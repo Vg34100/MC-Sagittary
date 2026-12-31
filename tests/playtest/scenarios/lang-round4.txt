@@ -16,14 +16,14 @@ server net.vg.sagittary.playtest.R4Hooks#give HONEYCOMB_TIP BAMBOO_SHAFT FEATHER
 wait 20
 client net.vg.sagittary.playtest.LangHooks#set ja_jp
 waitfor 1200 net.vg.sagittary.playtest.LangHooks#ready ja_jp
-wait 20
+wait 100
 toasts clear
 aim 0.5 -57.3 7.9
 wait 5
 hold right
 wait 24
 release right
-wait 6
+wait 12
 screenshot ja_jp_practice_score
 screen inventory
 wait 10
@@ -53,7 +53,7 @@ wait 20
 click left 62 77
 wait 10
 buttons
-clickif left @button 設定*
+click left @net.vg.sagittary.playtest.R4Hooks#configButton x
 wait 20
 buttons
 screenshot ja_jp_settings
@@ -61,14 +61,14 @@ screen close
 wait 5
 client net.vg.sagittary.playtest.LangHooks#set de_de
 waitfor 1200 net.vg.sagittary.playtest.LangHooks#ready de_de
-wait 20
+wait 100
 toasts clear
 aim 0.5 -57.3 7.9
 wait 5
 hold right
 wait 24
 release right
-wait 6
+wait 12
 screenshot de_de_practice_score
 screen inventory
 wait 10
@@ -87,7 +87,7 @@ wait 20
 click left 62 77
 wait 10
 buttons
-clickif left @button Konfig*
+click left @net.vg.sagittary.playtest.R4Hooks#configButton x
 wait 20
 buttons
 screenshot de_de_settings
