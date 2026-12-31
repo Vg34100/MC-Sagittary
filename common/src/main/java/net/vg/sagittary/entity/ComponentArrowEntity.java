@@ -41,10 +41,12 @@ public class ComponentArrowEntity extends AbstractArrow {
     // Persistent counters for effects that need state across recreations
     private int bounceCount = 0;
     private int pierceCount = 0;
-    private static final int MAX_BOUNCES = 4;
-    private static final int MAX_PIERCES = 4;
     /** Vanilla archer flavour kept on their component arrows: 1 = stray slowness, 2 = bogged poison. */
     private int archerEffect = 0;
+    /** Echo shard tips: ticks spent listening while stuck, and the cooldown after a vibration. */
+    private int echoListenTicks = 0;
+    private int echoCooldown = 0;
+    private net.minecraft.core.BlockPos stuckBlock;
 
     public ComponentArrowEntity(EntityType<? extends ComponentArrowEntity> entityType, Level level) {
         super(entityType, level);
@@ -241,10 +243,12 @@ public class ComponentArrowEntity extends AbstractArrow {
         // Skip all custom logic when arrow is in ground to not interfere with settling
         if (this.isArrowInGround()) {
             super.tick();
+            if (this.isArrowInGround()) net.vg.sagittary.feel.EchoListener.tick(this);
             return;
         }
 
         ensureComponentStateLoaded();
+        if (this.tickCount == 0 && !this.level().isClientSide()) applyCrossbowShaft();
         super.tick();
 
         // Only run effects when arrow is still in flight
@@ -303,8 +307,17 @@ public class ComponentArrowEntity extends AbstractArrow {
         net.vg.sagittary.feel.SagittaryFeel.impact(this, true);
     }
 
+    public int echoListenTicks() { return echoListenTicks; }
+    public void setEchoListenTicks(int ticks) { echoListenTicks = ticks; }
+    public int echoCooldown() { return echoCooldown; }
+    public void setEchoCooldown(int ticks) { echoCooldown = ticks; }
+    /** The block this arrow last stuck into. */
+    public net.minecraft.core.BlockPos stuckBlock() { return stuckBlock; }
+
     @Override
     protected void onHitBlock(BlockHitResult blockHitResult) {
+        this.stuckBlock = blockHitResult.getBlockPos();
+        this.echoListenTicks = 0;
         // Check if any effect wants to handle the hit and continue (e.g., slime bounce)
         // This must be checked BEFORE super.onHitBlock() which would settle the arrow
         boolean shouldContinue = this.tipEffect.handleBlockHitAndContinue(blockHitResult, this) ||
@@ -428,6 +441,29 @@ public class ComponentArrowEntity extends AbstractArrow {
     }
     *///? }
 
+    /** Whether a crossbow (vanilla or Sagittary's) fired this arrow. */
+    public boolean firedFromCrossbow() {
+        //? if >=1.21 {
+        ItemStack weapon = this.getWeaponItem();
+        return weapon != null && weapon.getItem() instanceof net.minecraft.world.item.CrossbowItem;
+        //? } else {
+        /*return this.shotFromCrossbow();
+        *///? }
+    }
+
+    /**
+     * Shafts on crossbows: bone adds one level of Piercing, blaze rod arrows leave the crossbow burning
+     * (crossbows cannot take Flame). Bamboo's faster reload lives in RepeaterCrossbowItem.
+     */
+    private void applyCrossbowShaft() {
+        if (!firedFromCrossbow() || !net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.CROSSBOW_SHAFTS)) return;
+        if (shaftComponent == ArrowComponent.BONE_SHAFT) {
+            ((net.vg.sagittary.mixin.AbstractArrowAccessor) this).sagittary$setPierceLevel((byte) (this.getPierceLevel() + 1));
+        } else if (shaftComponent == ArrowComponent.BLAZE_ROD_SHAFT) {
+            this.setRemainingFireTicks(2000);
+        }
+    }
+
     // Getters for components (useful for rendering or other systems)
     public ArrowComponent getTipComponent() { return tipComponent; }
     public ArrowComponent getShaftComponent() { return shaftComponent; }
@@ -436,11 +472,11 @@ public class ComponentArrowEntity extends AbstractArrow {
     // Bounce/pierce count management for effects
     public int getBounceCount() { return bounceCount; }
     public void incrementBounceCount() { bounceCount++; }
-    public boolean canBounce() { return bounceCount < MAX_BOUNCES; }
+    public boolean canBounce() { return bounceCount < net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.MAX_BOUNCES); }
 
     public int getPierceCount() { return pierceCount; }
     public void incrementPierceCount() { pierceCount++; }
-    public boolean canPierce() { return pierceCount < MAX_PIERCES; }
+    public boolean canPierce() { return pierceCount < net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.MAX_PIERCES); }
 
     // Public accessor for protected isInGround() method (for effects to use)
     public boolean isArrowInGround() {
