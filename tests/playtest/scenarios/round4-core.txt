@@ -167,12 +167,12 @@ wait 30
 expect net.vg.sagittary.playtest.R4Hooks#echo
 film start sg_echo 30
 hold key.left
-wait 12
+wait 6
 release key.left
-wait 3
+waitfor 30 net.vg.sagittary.playtest.R4Hooks#powered -3 -58 12
 expect net.vg.sagittary.playtest.R4Hooks#echo
+wait 10
 film stop
-expect net.vg.sagittary.playtest.R4Hooks#powered -3 -58 12
 screenshot echo_listening
 wait 30
 run tp @s 0.5 -60 3.5 0 0
