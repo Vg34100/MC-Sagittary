@@ -103,7 +103,7 @@ wait 18
 hold right
 wait 24
 release right
-wait 6
+wait 15
 expect net.vg.sagittary.playtest.R4Hooks#slowed 12
 screenshot honeycomb_on_golem
 wait 20
@@ -119,19 +119,19 @@ hold right
 wait 24
 release right
 wait 20
-expect net.vg.sagittary.playtest.R4Hooks#lit 0 -60 8
+waitfor 80 net.vg.sagittary.playtest.R4Hooks#lit 0 -60 8
 screenshot magma_cream_campfire
 run setblock 0 -60 8 minecraft:air
 run kill @e[type=sagittary:component_arrow]
 server net.vg.sagittary.playtest.R4Hooks#give FLINT_TIP STICK_SHAFT FEATHER_FLETCHING 3
 wait 10
-aim 3.5 -57.5 11.9
+aim 3.5 -57.25 11.9
 wait 5
 hold right
 wait 24
 release right
 wait 15
-aim 3.7 -57.3 11.9
+aim 3.6 -57.2 11.9
 wait 5
 hold right
 wait 24
@@ -146,10 +146,11 @@ hold right
 wait 24
 release right
 wait 10
-run tp @s 3.5 -60 7.5 0 0
+run tp @s 3.5 -60 9.5 0 0
 wait 10
-aim 3.5 -57.5 12
+aim 3.15 -57.15 12
 wait 15
+toasts clear
 screenshot practice_target_jade
 run tp @s 0.5 -60 0.5 0 0
 run kill @e[type=sagittary:component_arrow]
@@ -163,11 +164,14 @@ release right
 wait 60
 run tp @s -2.5 -60 6.5 0 0
 wait 30
-sounds clear
+expect net.vg.sagittary.playtest.R4Hooks#echo
+film start sg_echo 30
 hold key.left
 wait 12
 release key.left
 wait 3
+expect net.vg.sagittary.playtest.R4Hooks#echo
+film stop
 expect net.vg.sagittary.playtest.R4Hooks#powered -3 -58 12
 screenshot echo_listening
 wait 30
@@ -193,12 +197,32 @@ wait 5
 camera back
 look 200 15
 wait 10
+toasts clear
 screenshot quiver_back_full
 camera front
 wait 10
 screenshot quiver_front_full
 camera first
+run give @s minecraft:bow
+run setblock 0 -60 6 minecraft:fletching_table
+press key.hotbar.2
+wait 5
+aim 0.5 -57.5 11.9
+wait 5
+hold right
+wait 24
+release right
+wait 10
+aim 0.5 -59.5 6.5
+wait 5
+click right
+wait 10
+expectscreen FletchingTableScreen
+screen close
+wait 5
 expect net.vg.sagittary.playtest.R4Hooks#stat practice_target_hits 2
+expect net.vg.sagittary.playtest.R4Hooks#stat interact_with_fletching_table 1
+expect net.vg.sagittary.playtest.R4Hooks#stat quiver_arrows_drawn 1
 run tp @s 50.5 -60 50.5 0 0
 run summon minecraft:wandering_trader 50.5 -60 53.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 wait 20
@@ -217,8 +241,37 @@ press escape
 wait 10
 click left @button Statistics
 wait 40
+toasts clear
 screenshot stats_general
-scroll -10
+scroll -70
 wait 5
 screenshot stats_general_2
+scroll -70
+wait 5
+screenshot stats_general_3
+press escape
+wait 10
+press escape
+wait 10
+press escape
+wait 10
+buttons
+click left @button Mods
+wait 30
+type sagittary
+wait 20
+buttons
+click left 62 77
+wait 10
+buttons
+click left @button Configure...
+wait 20
+buttons
+screenshot settings_main
+scroll -20
+wait 5
+screenshot settings_main_2
+click left @button Arrow Damage...
+wait 10
+screenshot settings_damage
 quit

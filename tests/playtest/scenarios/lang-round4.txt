@@ -1,0 +1,94 @@
+# Round 4 translation check: Japanese then German. Practice target score, settings screen, stats.
+world flat
+wait 60
+run gamerule doDaylightCycle false
+run gamerule advance_time false
+run gamerule announceAdvancements false
+run gamerule show_advancement_messages false
+run time set 6000
+run gamemode survival
+run clear @s
+run fill -3 -60 8 3 -57 8 minecraft:stone_bricks
+run setblock 0 -58 8 sagittary:practice_target
+run tp @s 0.5 -60 0.5 0 0
+run give @s minecraft:bow
+server net.vg.sagittary.playtest.R4Hooks#give HONEYCOMB_TIP BAMBOO_SHAFT FEATHER_FLETCHING 4
+wait 20
+client net.vg.sagittary.playtest.LangHooks#set ja_jp
+waitfor 1200 net.vg.sagittary.playtest.LangHooks#ready ja_jp
+wait 20
+toasts clear
+aim 0.5 -57.3 7.9
+wait 5
+hold right
+wait 24
+release right
+wait 6
+screenshot ja_jp_practice_score
+screen inventory
+wait 10
+move @item sagittary:component_arrow
+wait 5
+screenshot ja_jp_honeycomb_tooltip
+screen close
+wait 5
+press escape
+wait 10
+buttons
+click left @button 統計
+wait 40
+scroll -40
+wait 5
+screenshot ja_jp_stats
+press escape
+wait 10
+press escape
+wait 10
+press escape
+wait 10
+click left @button Mods
+wait 30
+type sagittary
+wait 20
+click left 62 77
+wait 10
+buttons
+clickif left @button 設定*
+wait 20
+buttons
+screenshot ja_jp_settings
+screen close
+wait 5
+client net.vg.sagittary.playtest.LangHooks#set de_de
+waitfor 1200 net.vg.sagittary.playtest.LangHooks#ready de_de
+wait 20
+toasts clear
+aim 0.5 -57.3 7.9
+wait 5
+hold right
+wait 24
+release right
+wait 6
+screenshot de_de_practice_score
+screen inventory
+wait 10
+move @item sagittary:component_arrow
+wait 5
+screenshot de_de_honeycomb_tooltip
+screen close
+wait 5
+press escape
+wait 10
+buttons
+click left @button Mods
+wait 30
+type sagittary
+wait 20
+click left 62 77
+wait 10
+buttons
+clickif left @button Konfig*
+wait 20
+buttons
+screenshot de_de_settings
+quit

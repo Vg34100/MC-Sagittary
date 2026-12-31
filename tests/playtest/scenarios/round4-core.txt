@@ -1,0 +1,252 @@
+# Round 4 (no Mod Menu settings part, for Forge/NeoForge): tip hit sounds (film), practice target, honeycomb + magma cream tips, echo listening mark,
+# quiver on the back, wandering trader bundles, stats. Shooting is real input (hold/release right).
+world flat
+wait 80
+run gamerule doDaylightCycle false
+run gamerule advance_time false
+run gamerule doWeatherCycle false
+run gamerule advance_weather false
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule announceAdvancements false
+run gamerule show_advancement_messages false
+run time set 6000
+run weather clear
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run clear @s
+run fill -7 -60 12 7 -56 12 minecraft:stone_bricks
+run setblock 3 -58 12 sagittary:practice_target
+run setblock -3 -58 12 minecraft:target
+run tp @s 0.5 -60 0.5 0 0
+run give @s minecraft:bow
+server net.vg.sagittary.playtest.R4Hooks#give FLINT_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give COPPER_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give AMETHYST_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give GOLD_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give DIAMOND_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give SLIME_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give HONEYCOMB_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give MAGMA_CREAM_TIP STICK_SHAFT FEATHER_FLETCHING 1
+wait 20
+hud on
+chat clear
+toasts clear
+film start sg_tip_sounds_block 30
+aim 0.5 -57.5 11.9
+wait 5
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 40
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 25
+film stop
+run kill @e[type=sagittary:component_arrow]
+run summon minecraft:iron_golem 0.5 -60 8.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+server net.vg.sagittary.playtest.R4Hooks#give FLINT_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give COPPER_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give AMETHYST_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give GOLD_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give DIAMOND_TIP STICK_SHAFT FEATHER_FLETCHING 1
+server net.vg.sagittary.playtest.R4Hooks#give HONEYCOMB_TIP STICK_SHAFT FEATHER_FLETCHING 1
+wait 10
+film start sg_tip_sounds_mob 30
+aim @entity minecraft:iron_golem 12
+wait 5
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 18
+hold right
+wait 24
+release right
+wait 15
+expect net.vg.sagittary.playtest.R4Hooks#slowed 12
+screenshot honeycomb_on_golem
+wait 20
+film stop
+run kill @e[type=minecraft:iron_golem]
+run kill @e[type=sagittary:component_arrow]
+run setblock 0 -60 8 minecraft:campfire[lit=false]
+server net.vg.sagittary.playtest.R4Hooks#give MAGMA_CREAM_TIP STICK_SHAFT FEATHER_FLETCHING 1
+wait 10
+aim 0.5 -59.75 8.5
+wait 5
+hold right
+wait 24
+release right
+wait 20
+waitfor 80 net.vg.sagittary.playtest.R4Hooks#lit 0 -60 8
+screenshot magma_cream_campfire
+run setblock 0 -60 8 minecraft:air
+run kill @e[type=sagittary:component_arrow]
+server net.vg.sagittary.playtest.R4Hooks#give FLINT_TIP STICK_SHAFT FEATHER_FLETCHING 3
+wait 10
+aim 3.5 -57.25 11.9
+wait 5
+hold right
+wait 24
+release right
+wait 15
+aim 3.6 -57.2 11.9
+wait 5
+hold right
+wait 24
+release right
+wait 4
+expect net.vg.sagittary.playtest.R4Hooks#target 3 -58 12 2
+screenshot practice_target_score
+wait 20
+aim -2.5 -57.5 11.9
+wait 5
+hold right
+wait 24
+release right
+wait 10
+run tp @s 3.5 -60 9.5 0 0
+wait 10
+aim 3.15 -57.15 12
+wait 15
+toasts clear
+screenshot practice_target_jade
+run tp @s 0.5 -60 0.5 0 0
+run kill @e[type=sagittary:component_arrow]
+server net.vg.sagittary.playtest.R4Hooks#give ECHO_SHARD_TIP STICK_SHAFT FEATHER_FLETCHING 1
+wait 10
+aim -2.5 -57.5 11.9
+wait 5
+hold right
+wait 24
+release right
+wait 60
+run tp @s -2.5 -60 6.5 0 0
+wait 30
+expect net.vg.sagittary.playtest.R4Hooks#echo
+film start sg_echo 30
+hold key.left
+wait 12
+release key.left
+wait 3
+expect net.vg.sagittary.playtest.R4Hooks#echo
+film stop
+expect net.vg.sagittary.playtest.R4Hooks#powered -3 -58 12
+screenshot echo_listening
+wait 30
+run tp @s 0.5 -60 3.5 0 0
+run clear @s
+run give @s sagittary:quiver
+server net.vg.sagittary.playtest.R4Hooks#give IRON_TIP STICK_SHAFT FEATHER_FLETCHING 64
+wait 10
+camera back
+look 200 15
+wait 10
+screenshot quiver_back_empty
+camera first
+screen inventory
+wait 10
+click left @slot 36
+click right @item sagittary:component_arrow
+wait 3
+click left @slot 36
+wait 3
+screen close
+wait 5
+camera back
+look 200 15
+wait 10
+toasts clear
+screenshot quiver_back_full
+camera front
+wait 10
+screenshot quiver_front_full
+camera first
+run give @s minecraft:bow
+run setblock 0 -60 6 minecraft:fletching_table
+press key.hotbar.2
+wait 5
+aim 0.5 -57.5 11.9
+wait 5
+hold right
+wait 24
+release right
+wait 10
+aim 0.5 -59.5 6.5
+wait 5
+click right
+wait 10
+expectscreen FletchingTableScreen
+screen close
+wait 5
+expect net.vg.sagittary.playtest.R4Hooks#stat practice_target_hits 2
+expect net.vg.sagittary.playtest.R4Hooks#stat interact_with_fletching_table 1
+expect net.vg.sagittary.playtest.R4Hooks#stat quiver_arrows_drawn 1
+run tp @s 50.5 -60 50.5 0 0
+run summon minecraft:wandering_trader 50.5 -60 53.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+wait 20
+expect net.vg.sagittary.playtest.R4Hooks#wandering 6
+aim @entity minecraft:wandering_trader 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+toasts clear
+wait 3
+screenshot wandering_trader
+screen close
+wait 5
+press escape
+wait 10
+click left @button Statistics
+wait 40
+toasts clear
+screenshot stats_general
+scroll -70
+wait 5
+screenshot stats_general_2
+scroll -70
+wait 5
+screenshot stats_general_3
+quit
