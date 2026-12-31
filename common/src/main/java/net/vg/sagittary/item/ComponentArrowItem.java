@@ -154,6 +154,8 @@ public class ComponentArrowItem extends ArrowItem {
             case BRONZE_TIP -> 13;
             case ELECTRUM_TIP -> 14;
             case INVAR_TIP -> 15;
+            case HONEYCOMB_TIP -> 16;
+            case MAGMA_CREAM_TIP -> 17;
             default -> 0;
         };
         // Shafts: stick(0), bamboo(1), blaze_rod(2), breeze_rod(3), bone(4)
@@ -173,7 +175,7 @@ public class ComponentArrowItem extends ArrowItem {
             default -> 0;
         };
         // Formula: 1 + (tipIndex * 15) + (shaftIndex * 3) + fletchingIndex
-        // 16 tips * 5 shafts * 3 fletchings = 240 combinations (indices 1-240)
+        // 18 tips * 5 shafts * 3 fletchings = 270 combinations (indices 1-270)
         return 1 + (tipIndex * 15) + (shaftIndex * 3) + fletchingIndex;
     }
 }
