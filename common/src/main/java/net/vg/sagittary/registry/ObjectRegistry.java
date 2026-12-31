@@ -45,6 +45,7 @@ public class ObjectRegistry {
     public static final Registrar<Item> ITEM_REGISTRAR = ITEMS.getRegistrar();
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Sagittary.MOD_ID, Registries.BLOCK);
     public static final Registrar<Block> BLOCK_REGISTRAR = BLOCKS.getRegistrar();
+    public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Sagittary.MOD_ID, Registries.BLOCK_ENTITY_TYPE);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Sagittary.MOD_ID, Registries.ENTITY_TYPE);
     public static final Registrar<EntityType<?>> ENTITY_REGISTRAR = ENTITIES.getRegistrar();
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Sagittary.MOD_ID, Registries.MENU);
@@ -62,6 +63,28 @@ public class ObjectRegistry {
     public static final RegistrySupplier<Item> COMPONENT_ARROW_ITEM = Util.registerItem(ITEMS, ITEM_REGISTRAR, ModIds.of("component_arrow"), () -> {
         return new ComponentArrowItem(Util.itemProperties(Util.createItemKey("component_arrow")));
     });
+
+    public static final RegistrySupplier<Block> PRACTICE_TARGET = Util.registerWithoutItem(BLOCKS, BLOCK_REGISTRAR, ModIds.of("practice_target"), () ->
+        new net.vg.sagittary.block.PracticeTargetBlock(blockProperties("practice_target")
+            .mapColor(net.minecraft.world.level.material.MapColor.QUARTZ).strength(0.5F).sound(net.minecraft.world.level.block.SoundType.GRASS)));
+
+    public static final RegistrySupplier<Item> PRACTICE_TARGET_ITEM = Util.registerItem(ITEMS, ITEM_REGISTRAR, ModIds.of("practice_target"), () ->
+        new net.minecraft.world.item.BlockItem(PRACTICE_TARGET.get(), Util.itemProperties(Util.createItemKey("practice_target"))
+            //? if >=26.1 {
+            .useBlockDescriptionPrefix()
+            //? }
+        ));
+
+    public static final RegistrySupplier<net.minecraft.world.level.block.entity.BlockEntityType<net.vg.sagittary.block.PracticeTargetBlockEntity>> PRACTICE_TARGET_ENTITY =
+        BLOCK_ENTITIES.register(ModIds.of("practice_target"), () -> net.vg.sagittary.block.PracticeTargetBlockEntity.createType(PRACTICE_TARGET.get()));
+
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties blockProperties(String name) {
+        //? if >=26.1 {
+        return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, ModIds.of(name)));
+        //? } else {
+        /*return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of();
+        *///? }
+    }
 
     public static final RegistrySupplier<Item> QUIVER_ITEM = Util.registerItem(ITEMS, ITEM_REGISTRAR, ModIds.of("quiver"), () -> {
         return new QuiverItem(TrinketsCompat.makeBackEquippable(Util.itemProperties(Util.createItemKey("quiver"))), QuiverTier.BASIC);
@@ -241,6 +264,7 @@ public class ObjectRegistry {
     public static void init() {
         ITEMS.register();
         BLOCKS.register();
+        BLOCK_ENTITIES.register();
         ENTITIES.register();
         MENU_TYPES.register();
         //? if >=1.21 {

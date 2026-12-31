@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "CTC",
+    " C "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "T": "minecraft:target"
+  },
+  "result": {
+    "id": "sagittary:practice_target",
+    "count": 1
+  }
+}

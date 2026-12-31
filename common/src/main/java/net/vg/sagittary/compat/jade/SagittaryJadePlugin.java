@@ -11,5 +11,6 @@ public final class SagittaryJadePlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerEntityComponent(ArrowPartsTooltip.INSTANCE, ComponentArrowEntity.class);
+        registration.registerBlockComponent(PracticeTargetTooltip.INSTANCE, net.vg.sagittary.block.PracticeTargetBlock.class);
     }
 }
