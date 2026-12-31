@@ -18,6 +18,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.vg.sagittary.component.ArrowComponent;
 import net.vg.sagittary.entity.ComponentArrowEntity;
+import net.vg.sagittary.config.SagittarySettings;
+import net.vg.sagittary.sound.SagittarySounds;
 
 //? if >=26.2 {
 /*import static net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT;
@@ -51,6 +53,8 @@ public final class SagittaryFeel {
             case BRONZE_TIP -> 13;
             case INVAR_TIP -> 13;
             case ELECTRUM_TIP -> 14;
+            case HONEYCOMB_TIP -> 2;
+            case MAGMA_CREAM_TIP -> 10;
             case COPPER_TIP -> 15;
             default -> 1;
         };
@@ -60,6 +64,7 @@ public final class SagittaryFeel {
     public static void quiverDraw(Player player) {
         Level level = player.level();
         if (level.isClientSide()) return;
+        player.awardStat(net.vg.sagittary.stats.SagittaryStats.QUIVER_ARROWS_DRAWN.get());
         long now = level.getGameTime();
         if (now == lastDrawTick && player.getId() == lastDrawPlayer) return;
         lastDrawTick = now;
@@ -84,24 +89,27 @@ public final class SagittaryFeel {
                 0.95F + level.getRandom().nextFloat() * 0.15F);
     }
 
-    /** Impact sound of the arrow's tip (and a flame whoosh for blaze rod shafts). */
+    /**
+     * Impact sound of the arrow's tip: its own block or mob hit sound, a shared accent layer for some
+     * materials, and a flame whoosh for blaze rod shafts.
+     */
     public static void impact(ComponentArrowEntity arrow, boolean hitEntity) {
         Level level = arrow.level();
         if (level.isClientSide()) return;
         float jitter = level.getRandom().nextFloat() * 0.2F;
-        switch (arrow.getTipComponent()) {
-            case AMETHYST_TIP -> play(arrow, SoundEvents.AMETHYST_BLOCK_CHIME, 1.2F, 0.9F + jitter * 2);
-            case ECHO_SHARD_TIP -> play(arrow, SoundEvents.WARDEN_SONIC_BOOM, 0.35F, 1.6F + jitter);
-            case IRON_TIP -> play(arrow, SoundEvents.ANVIL_LAND, 0.2F, 1.9F + jitter);
-            case COPPER_TIP -> { if (hitEntity) play(arrow, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.3F, 1.9F + jitter); }
-            default -> {}
+        ArrowComponent tip = arrow.getTipComponent();
+        if (SagittarySettings.get(SagittarySettings.TIP_SOUNDS)) {
+            SoundEvent own = SagittarySounds.tipHit(tip, hitEntity);
+            if (own != null) play(arrow, own, 1.0F, 0.9F + jitter);
+            SagittarySounds.Accent accent = SagittarySounds.accent(tip, hitEntity);
+            if (accent != null) play(arrow, accent.sound(), 1.0F, 0.9F + jitter);
         }
         if (arrow.getShaftComponent() == ArrowComponent.BLAZE_ROD_SHAFT) {
             play(arrow, SoundEvents.FIRECHARGE_USE, 0.5F, 1.2F + jitter);
         }
         // Hard tips throw a few sparks where they bite into a block.
         if (!hitEntity && level instanceof ServerLevel server) {
-            switch (arrow.getTipComponent()) {
+            switch (tip) {
                 case FLINT_TIP, IRON_TIP, DIAMOND_TIP, INVAR_TIP, BRONZE_TIP ->
                         server.sendParticles(ParticleTypes.CRIT, arrow.getX(), arrow.getY(), arrow.getZ(), 6, 0.05, 0.05, 0.05, 0.25);
                 default -> {}
@@ -118,7 +126,8 @@ public final class SagittaryFeel {
         BlockPos pos = hit.getBlockPos();
         BlockState state = level.getBlockState(pos);
         ArrowComponent tip = arrow.getTipComponent();
-        if (state.getBlock() instanceof TargetBlock && state.hasProperty(BlockStateProperties.POWER)) {
+        if (state.getBlock() instanceof TargetBlock && !(state.getBlock() instanceof net.vg.sagittary.block.PracticeTargetBlock) && state.hasProperty(BlockStateProperties.POWER)
+                && SagittarySettings.get(SagittarySettings.TARGET_SIGNAL)) {
             int signal = targetSignal(tip);
             // Vanilla already set its accuracy-based power and scheduled the reset tick.
             level.setBlock(pos, state.setValue(BlockStateProperties.POWER, signal), 3);
@@ -126,7 +135,7 @@ public final class SagittaryFeel {
             level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.8F, pitch);
         } else if (tip == ArrowComponent.COPPER_TIP && state.getBlock() instanceof LightningRodBlock rod) {
             Vec3 top = Vec3.atBottomCenterOf(pos.above());
-            if (level.isThundering() && level.canSeeSky(pos.above())) {
+            if (level.isThundering() && level.canSeeSky(pos.above()) && SagittarySettings.get(SagittarySettings.ROD_LIGHTNING)) {
                 LightningBolt bolt = LIGHTNING_BOLT.create(
                         level,
                         //? if <1.21 {
@@ -145,7 +154,7 @@ public final class SagittaryFeel {
                     bolt.setPos(top.x, top.y, top.z);
                     level.addFreshEntity(bolt);
                 }
-            } else {
+            } else if (SagittarySettings.get(SagittarySettings.ROD_CONDUCTS)) {
                 rod.onLightningStrike(state, level, pos);
                 level.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.BLOCKS, 0.4F, 2.0F);
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, top.x, top.y - 0.4, top.z, 18, 0.15, 0.5, 0.15, 0.2);

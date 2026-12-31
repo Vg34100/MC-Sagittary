@@ -49,7 +49,7 @@ public class RepeaterCrossbowItem extends CrossbowItem {
         }
 
         int useDuration = this.getUseDuration(stack, shooter) - remainingTicks;
-        float chargeProgress = (float) useDuration / (float) getChargeDuration(stack, shooter);
+        float chargeProgress = (float) useDuration / Math.max(1F, getChargeDuration(stack, shooter) * net.vg.sagittary.util.CrossbowShafts.reloadFactor(shooter, stack));
 
         // Play charging sounds at appropriate times
         if (chargeProgress < 0.2F) {

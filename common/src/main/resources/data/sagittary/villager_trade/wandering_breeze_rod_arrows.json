@@ -1,0 +1,24 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 10.0
+  },
+  "gives": {
+    "id": "sagittary:component_arrow",
+    "count": 6,
+    "components": {
+      "sagittary:arrow_parts": {
+        "tip": "flint",
+        "shaft": "breeze_rod",
+        "fletching": "feather"
+      },
+      "minecraft:custom_model_data": {
+        "strings": [
+          "10"
+        ]
+      }
+    }
+  },
+  "max_uses": 2.0,
+  "reputation_discount": 0.05
+}

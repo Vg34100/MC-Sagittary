@@ -1,0 +1,1141 @@
+{
+  "arrow.tip.flint.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.flint",
+    "sounds": [
+      {
+        "name": "minecraft:step/stone1",
+        "volume": 0.7,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:step/stone2",
+        "volume": 0.7,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:step/stone3",
+        "volume": 0.7,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:step/stone4",
+        "volume": 0.7,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:step/stone5",
+        "volume": 0.7,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:step/stone6",
+        "volume": 0.7,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "arrow.tip.flint.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.flint",
+    "sounds": [
+      {
+        "name": "minecraft:dig/stone1",
+        "volume": 0.45,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:dig/stone2",
+        "volume": 0.45,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:dig/stone3",
+        "volume": 0.45,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:dig/stone4",
+        "volume": 0.45,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "arrow.tip.amethyst.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.amethyst",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "volume": 0.8,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "volume": 0.8,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "volume": 0.8,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "volume": 0.8,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "arrow.tip.amethyst.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.amethyst",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "volume": 0.7,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "volume": 0.7,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "volume": 0.7,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "volume": 0.7,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "arrow.tip.copper.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.copper",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper/break1",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/copper/break2",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/copper/break3",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/copper/break4",
+        "volume": 0.6,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "arrow.tip.copper.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.copper",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper/step1",
+        "volume": 0.55,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/copper/step2",
+        "volume": 0.55,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/copper/step3",
+        "volume": 0.55,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/copper/step4",
+        "volume": 0.55,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/copper/step5",
+        "volume": 0.55,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/copper/step6",
+        "volume": 0.55,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "arrow.tip.slime.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.slime",
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/small1",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/slime/small2",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/slime/small3",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/slime/small4",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/slime/small5",
+        "volume": 0.6,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "arrow.tip.slime.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.slime",
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/attack1",
+        "volume": 0.5,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/slime/attack2",
+        "volume": 0.5,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "arrow.tip.glowstone.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.glowstone",
+    "sounds": [
+      {
+        "name": "minecraft:block/froglight/break1",
+        "volume": 0.6,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/froglight/break2",
+        "volume": 0.6,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/froglight/break3",
+        "volume": 0.6,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/froglight/break4",
+        "volume": 0.6,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "arrow.tip.glowstone.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.glowstone",
+    "sounds": [
+      {
+        "name": "minecraft:block/froglight/step1",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/froglight/step2",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/froglight/step3",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/froglight/step4",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/froglight/step5",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/froglight/step6",
+        "volume": 0.5,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "arrow.tip.echo_shard.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.echo_shard",
+    "sounds": [
+      {
+        "name": "minecraft:block/sculk_sensor/sculk_clicking1",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/sculk_sensor/sculk_clicking2",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/sculk_sensor/sculk_clicking3",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/sculk_sensor/sculk_clicking4",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/sculk_sensor/sculk_clicking5",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/sculk_sensor/sculk_clicking6",
+        "volume": 0.7,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "arrow.tip.echo_shard.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.echo_shard",
+    "sounds": [
+      {
+        "name": "minecraft:block/sculk/charge1",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/sculk/charge2",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/sculk/charge3",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/sculk/charge4",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/sculk/charge5",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "arrow.tip.ender_pearl.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.ender_pearl",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/portal",
+        "volume": 0.35,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:mob/endermen/portal2",
+        "volume": 0.35,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "arrow.tip.ender_pearl.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.ender_pearl",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/portal2",
+        "volume": 0.3,
+        "pitch": 2.0
+      }
+    ]
+  },
+  "arrow.tip.iron.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.iron",
+    "sounds": [
+      {
+        "name": "minecraft:block/chain/break1",
+        "volume": 0.6,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/chain/break2",
+        "volume": 0.6,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/chain/break3",
+        "volume": 0.6,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/chain/break4",
+        "volume": 0.6,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "arrow.tip.iron.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.iron",
+    "sounds": [
+      {
+        "name": "minecraft:block/iron_trapdoor/close1",
+        "volume": 0.3,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/close2",
+        "volume": 0.3,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/close3",
+        "volume": 0.3,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/close4",
+        "volume": 0.3,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "arrow.tip.gold.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.gold",
+    "sounds": [
+      {
+        "name": "minecraft:block/lantern/place1",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/lantern/place2",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/lantern/place3",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/lantern/place4",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/lantern/place5",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block/lantern/place6",
+        "volume": 0.6,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "arrow.tip.gold.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.gold",
+    "sounds": [
+      {
+        "name": "minecraft:block/lantern/break1",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/lantern/break2",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/lantern/break3",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/lantern/break4",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/lantern/break5",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/lantern/break6",
+        "volume": 0.5,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "arrow.tip.diamond.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.diamond",
+    "sounds": [
+      {
+        "name": "minecraft:block/calcite/place1",
+        "volume": 0.7,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:block/calcite/place2",
+        "volume": 0.7,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:block/calcite/place3",
+        "volume": 0.7,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:block/calcite/place4",
+        "volume": 0.7,
+        "pitch": 2.0
+      }
+    ]
+  },
+  "arrow.tip.diamond.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.diamond",
+    "sounds": [
+      {
+        "name": "minecraft:block/calcite/step1",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/calcite/step2",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/calcite/step3",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/calcite/step4",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/calcite/step5",
+        "volume": 0.5,
+        "pitch": 1.8
+      },
+      {
+        "name": "minecraft:block/calcite/step6",
+        "volume": 0.5,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "arrow.tip.ruby.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.ruby",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "volume": 0.7,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "volume": 0.7,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "volume": 0.7,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "volume": 0.7,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "arrow.tip.ruby.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.ruby",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "volume": 0.6,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "volume": 0.6,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "volume": 0.6,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "volume": 0.6,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "arrow.tip.sapphire.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.sapphire",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "volume": 0.7,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "volume": 0.7,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "volume": 0.7,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "volume": 0.7,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "arrow.tip.sapphire.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.sapphire",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "volume": 0.6,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "volume": 0.6,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "volume": 0.6,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "volume": 0.6,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "arrow.tip.topaz.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.topaz",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "volume": 0.7,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "volume": 0.7,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "arrow.tip.topaz.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.topaz",
+    "sounds": [
+      {
+        "name": "minecraft:block/conduit/short1",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short2",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short3",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short4",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short5",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short6",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short7",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short8",
+        "volume": 0.5,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:block/conduit/short9",
+        "volume": 0.5,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "arrow.tip.bronze.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.bronze",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper/break1",
+        "volume": 0.6,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/copper/break2",
+        "volume": 0.6,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/copper/break3",
+        "volume": 0.6,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/copper/break4",
+        "volume": 0.6,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "arrow.tip.bronze.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.bronze",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper/step1",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/copper/step2",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/copper/step3",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/copper/step4",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/copper/step5",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/copper/step6",
+        "volume": 0.5,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "arrow.tip.electrum.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.electrum",
+    "sounds": [
+      {
+        "name": "minecraft:block/lantern/place1",
+        "volume": 0.5,
+        "pitch": 1.9
+      },
+      {
+        "name": "minecraft:block/lantern/place2",
+        "volume": 0.5,
+        "pitch": 1.9
+      },
+      {
+        "name": "minecraft:block/lantern/place3",
+        "volume": 0.5,
+        "pitch": 1.9
+      },
+      {
+        "name": "minecraft:block/lantern/place4",
+        "volume": 0.5,
+        "pitch": 1.9
+      },
+      {
+        "name": "minecraft:block/lantern/place5",
+        "volume": 0.5,
+        "pitch": 1.9
+      },
+      {
+        "name": "minecraft:block/lantern/place6",
+        "volume": 0.5,
+        "pitch": 1.9
+      }
+    ]
+  },
+  "arrow.tip.electrum.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.electrum",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper/step1",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/copper/step2",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/copper/step3",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/copper/step4",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/copper/step5",
+        "volume": 0.5,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block/copper/step6",
+        "volume": 0.5,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "arrow.tip.invar.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.invar",
+    "sounds": [
+      {
+        "name": "minecraft:block/netherite/break1",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/netherite/break2",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/netherite/break3",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/netherite/break4",
+        "volume": 0.6,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "arrow.tip.invar.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.invar",
+    "sounds": [
+      {
+        "name": "minecraft:block/netherite/step1",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/netherite/step2",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/netherite/step3",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/netherite/step4",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/netherite/step5",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/netherite/step6",
+        "volume": 0.5,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "arrow.tip.honeycomb.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.honeycomb",
+    "sounds": [
+      {
+        "name": "minecraft:block/honeyblock/slide1",
+        "volume": 0.7,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide2",
+        "volume": 0.7,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide3",
+        "volume": 0.7,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide4",
+        "volume": 0.7,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "arrow.tip.honeycomb.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.honeycomb",
+    "sounds": [
+      {
+        "name": "minecraft:block/honeyblock/step1",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step2",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step3",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step4",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step5",
+        "volume": 0.6,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "arrow.tip.magma_cream.block": {
+    "subtitle": "subtitles.sagittary.arrow.tip.magma_cream",
+    "sounds": [
+      {
+        "name": "minecraft:mob/magmacube/small1",
+        "volume": 0.6,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/magmacube/small2",
+        "volume": 0.6,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/magmacube/small3",
+        "volume": 0.6,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/magmacube/small4",
+        "volume": 0.6,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/magmacube/small5",
+        "volume": 0.6,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "arrow.tip.magma_cream.entity": {
+    "subtitle": "subtitles.sagittary.arrow.tip.magma_cream",
+    "sounds": [
+      {
+        "name": "minecraft:mob/magmacube/jump1",
+        "volume": 0.5,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/magmacube/jump2",
+        "volume": 0.5,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/magmacube/jump3",
+        "volume": 0.5,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/magmacube/jump4",
+        "volume": 0.5,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "arrow.accent.spark": {
+    "sounds": [
+      {
+        "name": "minecraft:fire/ignite",
+        "volume": 0.2,
+        "pitch": 1.9
+      }
+    ]
+  },
+  "arrow.accent.zap": {
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "volume": 0.15,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "volume": 0.15,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "volume": 0.15,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "volume": 0.15,
+        "pitch": 2.0
+      }
+    ]
+  },
+  "arrow.accent.echo": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/sonic_boom1",
+        "volume": 0.3,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom2",
+        "volume": 0.3,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom3",
+        "volume": 0.3,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom4",
+        "volume": 0.3,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "arrow.accent.ember": {
+    "sounds": [
+      {
+        "name": "minecraft:fire/ignite",
+        "volume": 0.35,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "arrow.accent.frost": {
+    "sounds": [
+      {
+        "name": "minecraft:block/powder_snow/break1",
+        "volume": 0.5,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/powder_snow/break2",
+        "volume": 0.5,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/powder_snow/break3",
+        "volume": 0.5,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/powder_snow/break4",
+        "volume": 0.5,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/powder_snow/break5",
+        "volume": 0.5,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/powder_snow/break6",
+        "volume": 0.5,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/powder_snow/break7",
+        "volume": 0.5,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "arrow.accent.ring": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/bell_use01",
+        "volume": 0.12,
+        "pitch": 2.0
+      },
+      {
+        "name": "minecraft:block/bell/bell_use02",
+        "volume": 0.12,
+        "pitch": 2.0
+      }
+    ]
+  }
+}

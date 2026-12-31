@@ -23,8 +23,9 @@ public class SagittaryLootModifier {
             // Component arrows in chests, archer drops.
             ArrowLoot.modify(ArrowLoot.id(key), context);
 
+            boolean weapons = net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.CHEST_WEAPONS);
             // Compound Bow in Trial Chambers reward chests
-            if (isTrialChambersReward(key)) {
+            if (weapons && isTrialChambersReward(key)) {
                 context.addPool(LootPool.lootPool()
                         .setRolls(oneRoll())
                         .add(LootItem.lootTableItem(ObjectRegistry.COMPOUND_BOW_ITEM.get())
@@ -44,7 +45,7 @@ public class SagittaryLootModifier {
             }
 
             // Repeater Crossbow in Ancient City chests
-            if (isAncientCity(key)) {
+            if (weapons && isAncientCity(key)) {
                 context.addPool(LootPool.lootPool()
                         .setRolls(oneRoll())
                         .add(LootItem.lootTableItem(ObjectRegistry.REPEATER_CROSSBOW_ITEM.get())

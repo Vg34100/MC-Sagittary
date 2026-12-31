@@ -16,8 +16,7 @@ import net.vg.sagittary.item.ComponentArrowItem;
 public final class MobArrows {
     private MobArrows() {}
 
-    /** Chance per shot that a supported archer uses its component arrow. */
-    public static final float SHOT_CHANCE = 0.3F;
+    /** Chance per shot that a supported archer uses its component arrow: config mobs.shot_chance (0.3). */
 
     public enum Archer {
         SKELETON("skeleton", ArrowComponent.FLINT_TIP, ArrowComponent.BONE_SHAFT, ArrowComponent.FEATHER_FLETCHING),
@@ -55,8 +54,9 @@ public final class MobArrows {
     /** Monster.getProjectile result: swap a plain arrow for the archer's component arrow now and then. */
     public static ItemStack pick(Entity shooter, ItemStack vanilla) {
         if (shooter.level().isClientSide() || !vanilla.is(Items.ARROW)) return vanilla;
+        if (!net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.MOB_ARROWS)) return vanilla;
         Archer archer = of(shooter);
-        if (archer == null || shooter.level().getRandom().nextFloat() >= SHOT_CHANCE) return vanilla;
+        if (archer == null || !net.vg.sagittary.config.SagittarySettings.roll(shooter.level().getRandom(), net.vg.sagittary.config.SagittarySettings.MOB_SHOT_CHANCE)) return vanilla;
         return archer.arrow();
     }
 }

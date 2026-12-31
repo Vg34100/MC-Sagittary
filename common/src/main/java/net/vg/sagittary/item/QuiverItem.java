@@ -42,7 +42,7 @@ import java.util.function.Consumer;
  */
 public class QuiverItem extends Item {
     /** Retained for compatibility with the old tooltip renderer; Ranger capacity. */
-    public static final int MAX_CAPACITY = QuiverTier.RANGER.capacity();
+    public static final int MAX_CAPACITY = QuiverTier.maxCapacity();
     // Weight per arrow - 1/256 so that 256 arrows = weight 1.0 (full) in tooltip display
     private static final Fraction ARROW_WEIGHT = Fraction.getFraction(1, MAX_CAPACITY);
     public static final int BAR_COLOR = 0x8B4513; // Brown color for quiver
@@ -547,16 +547,15 @@ public class QuiverItem extends Item {
             // Show selected/equipped arrow
             ItemStack selectedArrow = peekArrow(stack);
             if (!selectedArrow.isEmpty()) {
-                consumer.accept(Component.literal("Equipped: ")
-                        .withStyle(ChatFormatting.GRAY)
-                        .append(selectedArrow.getHoverName().copy().withStyle(ChatFormatting.WHITE)));
+                consumer.accept(Component.translatable("item.sagittary.quiver.selected",
+                        selectedArrow.getHoverName().copy().withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY));
             }
 
             // Show capacity
             int totalArrows = getTotalArrowCount(contents);
-            String typeText = tier.hasTypeLimit() ? ", Types: " + getDistinctArrowTypes(contents) + "/" + tier.typeLimit() : ", Types: unlimited";
-            consumer.accept(Component.literal("Arrows: " + totalArrows + "/" + tier.capacity() + typeText)
-                    .withStyle(ChatFormatting.DARK_GRAY));
+            consumer.accept(Component.translatable("item.sagittary.quiver.fullness", totalArrows, tier.capacity()).withStyle(ChatFormatting.GRAY));
+            if (tier.hasTypeLimit()) consumer.accept(Component.translatable("item.sagittary.quiver.types",
+                    getDistinctArrowTypes(contents), tier.typeLimit()).withStyle(ChatFormatting.GRAY));
         }
     }
 

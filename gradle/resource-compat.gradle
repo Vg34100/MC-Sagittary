@@ -203,6 +203,8 @@ if (stonecutter.eval(stonecutter.current.version, '<26.1')) {
             def mixinsFile = new File(destinationDir, 'sagittary.mixins.json')
             def mixins = parse(mixinsFile)
             mixins.client.remove('client.BundleMouseActionsMixin') // Target does not exist in 1.21.
+            mixins.mixins.remove('TradeSetFilterMixin') // Trades are not data-driven before 26.1.
+            mixins.client.remove('client.QuiverBackStateMixin') // No player render state before 26.1.
             write(mixinsFile, mixins)
         }
     }

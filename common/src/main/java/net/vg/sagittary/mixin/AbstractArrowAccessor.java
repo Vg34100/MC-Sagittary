@@ -13,4 +13,7 @@ public interface AbstractArrowAccessor {
 
     @Invoker("tryPickup")
     boolean sagittary$tryPickup(Player player);
+
+    @Invoker("setPierceLevel")
+    void sagittary$setPierceLevel(byte level);
 }

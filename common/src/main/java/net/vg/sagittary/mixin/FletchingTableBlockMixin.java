@@ -33,12 +33,14 @@ public class FletchingTableBlockMixin {
     /*@Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void onUseWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult blockHitResult, CallbackInfoReturnable<InteractionResult> cir) {
     *///? }
-        if (!blockState.is(Blocks.FLETCHING_TABLE)) {
+        if (!blockState.is(Blocks.FLETCHING_TABLE) || !net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.FLETCHING_TABLE)) {
             return;
         }
         if (!level.isClientSide()) {
             if (player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.openMenu(new FletchingTableMenuProvider(blockPos));
+                // Like vanilla's interact_with_smithing_table and friends.
+                serverPlayer.awardStat(net.vg.sagittary.stats.SagittaryStats.INTERACT_WITH_FLETCHING_TABLE.get());
             }
         }
         cir.setReturnValue(InteractionResult.SUCCESS);

@@ -71,7 +71,8 @@ public class LegacyCrossbowItem extends CrossbowItem {
 
     @Override public void onUseTick(Level level, LivingEntity shooter, ItemStack crossbow, int remainingTicks) {
         if (level.isClientSide || !(shooter instanceof Player player)) return;
-        float progress = (float) (getUseDuration(crossbow) - remainingTicks) / getChargeDuration(crossbow);
+        float progress = (float) (getUseDuration(crossbow) - remainingTicks)
+                / Math.max(1F, getChargeDuration(crossbow) * (magazineSize > 1 ? net.vg.sagittary.util.CrossbowShafts.reloadFactor(player, crossbow) : 1F));
         if (progress >= 1 && !isCharged(crossbow)) {
             List<ItemStack> arrows = new ArrayList<>();
             for (int i = 0; i < magazineSize; i++) {

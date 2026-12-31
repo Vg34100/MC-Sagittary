@@ -28,6 +28,15 @@
     ],
     "jade": [
       "net.vg.sagittary.compat.jade.SagittaryJadePlugin"
+    ],
+    "modmenu": [
+      "net.vg.sagittary.fabric.client.SagittaryModMenu"
+    ],
+    "rei_client": [
+      "net.vg.sagittary.compat.rei.SagittaryReiPlugin"
+    ],
+    "emi": [
+      "net.vg.sagittary.compat.emi.SagittaryEmiPlugin"
     ]
   },
   "mixins": [
@@ -45,7 +54,10 @@
     "jei": "*",
     "${trinkets_mod_id}": "*",
     "spelunkery": "*",
-    "jade": "*"
+    "jade": "*",
+    "modmenu": "*",
+    "roughlyenoughitems": "*",
+    "emi": "*"
   },
   "breaks": {
   }

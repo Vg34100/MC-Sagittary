@@ -1683,6 +1683,216 @@
           "type": "minecraft:model",
           "model": "sagittary:item/component_arrow_invar_bone_phantom_membrane"
         }
+      },
+      {
+        "when": "241",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_stick_feather"
+        }
+      },
+      {
+        "when": "242",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_stick_paper"
+        }
+      },
+      {
+        "when": "243",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_stick_phantom_membrane"
+        }
+      },
+      {
+        "when": "244",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_bamboo_feather"
+        }
+      },
+      {
+        "when": "245",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_bamboo_paper"
+        }
+      },
+      {
+        "when": "246",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_bamboo_phantom_membrane"
+        }
+      },
+      {
+        "when": "247",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_blaze_rod_feather"
+        }
+      },
+      {
+        "when": "248",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_blaze_rod_paper"
+        }
+      },
+      {
+        "when": "249",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_blaze_rod_phantom_membrane"
+        }
+      },
+      {
+        "when": "250",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_breeze_rod_feather"
+        }
+      },
+      {
+        "when": "251",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_breeze_rod_paper"
+        }
+      },
+      {
+        "when": "252",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_breeze_rod_phantom_membrane"
+        }
+      },
+      {
+        "when": "253",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_bone_feather"
+        }
+      },
+      {
+        "when": "254",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_bone_paper"
+        }
+      },
+      {
+        "when": "255",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_honeycomb_bone_phantom_membrane"
+        }
+      },
+      {
+        "when": "256",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_stick_feather"
+        }
+      },
+      {
+        "when": "257",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_stick_paper"
+        }
+      },
+      {
+        "when": "258",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_stick_phantom_membrane"
+        }
+      },
+      {
+        "when": "259",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_bamboo_feather"
+        }
+      },
+      {
+        "when": "260",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_bamboo_paper"
+        }
+      },
+      {
+        "when": "261",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_bamboo_phantom_membrane"
+        }
+      },
+      {
+        "when": "262",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_blaze_rod_feather"
+        }
+      },
+      {
+        "when": "263",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_blaze_rod_paper"
+        }
+      },
+      {
+        "when": "264",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_blaze_rod_phantom_membrane"
+        }
+      },
+      {
+        "when": "265",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_breeze_rod_feather"
+        }
+      },
+      {
+        "when": "266",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_breeze_rod_paper"
+        }
+      },
+      {
+        "when": "267",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_breeze_rod_phantom_membrane"
+        }
+      },
+      {
+        "when": "268",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_bone_feather"
+        }
+      },
+      {
+        "when": "269",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_bone_paper"
+        }
+      },
+      {
+        "when": "270",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sagittary:item/component_arrow_magma_cream_bone_phantom_membrane"
+        }
       }
     ],
     "fallback": {

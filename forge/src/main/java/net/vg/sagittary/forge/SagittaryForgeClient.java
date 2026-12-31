@@ -19,6 +19,8 @@ import net.vg.sagittary.screen.FletchingTableScreen;
 final class SagittaryForgeClient {
     static void init(IEventBus bus) {
         SagittaryClient.initNetworking();
+        net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new net.vg.sagittary.client.SagittarySettingsScreen(parent)));
         bus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             MenuScreens.register(ObjectRegistry.FLETCHING_TABLE_MENU_TYPE.get(), FletchingTableScreen::new);
             SagittaryClient.initItemRenderers();
