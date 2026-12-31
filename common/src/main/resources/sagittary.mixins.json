@@ -6,7 +6,9 @@
   "client": [
     "client.ContainerScreenAccessor",
     "client.QuiverInventoryScrollMixin",
-    "client.BundleMouseActionsMixin"
+    "client.BundleMouseActionsMixin",
+    "client.QuiverBackRendererMixin",
+    "client.QuiverBackStateMixin"
   ],
   "mixins": [
     "FletchingTableBlockMixin",
@@ -18,7 +20,8 @@
     "ProjectileWeaponItemMixin",
     "MonsterProjectileMixin",
     "PiglinBarterMixin",
-    "FishingTreasureMixin"
+    "FishingTreasureMixin",
+    "TradeSetFilterMixin"
   ],
   "injectors": {
     "defaultRequire": 1
