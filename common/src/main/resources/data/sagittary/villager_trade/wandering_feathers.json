@@ -1,0 +1,11 @@
+{
+  "wants": {
+    "id": "minecraft:feather",
+    "count": 16.0
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 4.0,
+  "reputation_discount": 0.05
+}
