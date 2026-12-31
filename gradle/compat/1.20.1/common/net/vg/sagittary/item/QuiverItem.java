@@ -27,7 +27,7 @@ import java.util.Optional;
 
 /** 1.20.1 has no item components. Keep complete arrow stacks and selection in NBT. */
 public class QuiverItem extends Item {
-    public static final int MAX_CAPACITY = QuiverTier.RANGER.capacity();
+    public static final int MAX_CAPACITY = QuiverTier.maxCapacity();
     public static final int BAR_COLOR = 0x8B4513;
     private static final String SELECTED = "sagittary:quiver_selection";
     private final QuiverTier tier;
@@ -245,9 +245,9 @@ public class QuiverItem extends Item {
     @Override public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
         ItemStack selected = peekArrow(stack);
         if (selected.isEmpty()) return;
-        lines.add(Component.literal("Equipped: ").withStyle(ChatFormatting.GRAY).append(selected.getHoverName().copy().withStyle(ChatFormatting.WHITE)));
+        lines.add(Component.translatable("item.sagittary.quiver.selected", selected.getHoverName().copy().withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY));
         List<ItemStack> items = getArrowStacks(stack);
-        String types = tier.hasTypeLimit() ? ", Types: " + getDistinctArrowTypes(items) + "/" + tier.typeLimit() : ", Types: unlimited";
-        lines.add(Component.literal("Arrows: " + getTotalArrowCount(items) + "/" + tier.capacity() + types).withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.translatable("item.sagittary.quiver.fullness", getTotalArrowCount(items), tier.capacity()).withStyle(ChatFormatting.GRAY));
+        if (tier.hasTypeLimit()) lines.add(Component.translatable("item.sagittary.quiver.types", getDistinctArrowTypes(items), tier.typeLimit()).withStyle(ChatFormatting.GRAY));
     }
 }
