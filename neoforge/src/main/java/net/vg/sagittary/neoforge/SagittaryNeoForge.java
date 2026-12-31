@@ -38,6 +38,8 @@ public final class SagittaryNeoForge {
             // Payload types must be known before NeoForge's registration event,
             // not first installed during the later client-setup work queue.
             SagittaryClient.initNetworking();
+            modContainer.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+                    (container, parent) -> new net.vg.sagittary.client.SagittarySettingsScreen(parent));
         }
     }
     

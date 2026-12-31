@@ -39,6 +39,7 @@ public final class Sagittary {
                                 output.accept(new ItemStack(ObjectRegistry.RANGER_QUIVER_ITEM.get()));
                                 output.accept(new ItemStack(ObjectRegistry.HUNTER_QUIVER_UPGRADE.get()));
                                 output.accept(new ItemStack(ObjectRegistry.RANGER_QUIVER_UPGRADE.get()));
+                                output.accept(new ItemStack(ObjectRegistry.PRACTICE_TARGET_ITEM.get()));
 
                                 // Add bows and crossbows
                                 output.accept(new ItemStack(ObjectRegistry.IRON_BOW_ITEM.get()));
@@ -67,6 +68,10 @@ public final class Sagittary {
                                         ArrowComponent.GOLD_TIP, ArrowComponent.STICK_SHAFT, ArrowComponent.FEATHER_FLETCHING));
                                 output.accept(ComponentArrowItem.createComponentArrow(
                                         ArrowComponent.DIAMOND_TIP, ArrowComponent.STICK_SHAFT, ArrowComponent.FEATHER_FLETCHING));
+                                output.accept(ComponentArrowItem.createComponentArrow(
+                                        ArrowComponent.HONEYCOMB_TIP, ArrowComponent.STICK_SHAFT, ArrowComponent.FEATHER_FLETCHING));
+                                output.accept(ComponentArrowItem.createComponentArrow(
+                                        ArrowComponent.MAGMA_CREAM_TIP, ArrowComponent.STICK_SHAFT, ArrowComponent.FEATHER_FLETCHING));
 
                                 // A few interesting combinations
                                 output.accept(ComponentArrowItem.createComponentArrow(
@@ -78,6 +83,9 @@ public final class Sagittary {
     );
 
     public static void init() {
+        net.vg.sagittary.config.SagittarySettings.init();
+        net.vg.sagittary.sound.SagittarySounds.init();
+        net.vg.sagittary.stats.SagittaryStats.register();
         ObjectRegistry.init();
         TABS.register();
         SagittaryLootModifier.init();

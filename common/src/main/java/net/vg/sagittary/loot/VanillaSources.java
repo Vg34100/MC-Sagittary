@@ -12,14 +12,11 @@ import net.vg.sagittary.item.ComponentArrowItem;
 /** Sagittary arrows from vanilla systems that are not chests: piglin bartering and open-water fishing. */
 public final class VanillaSources {
     private VanillaSources() {}
-    /** 1 in 40 per barter: gold-tipped blaze rod arrows (fire arrows). */
-    static final double BARTER_CHANCE = .025;
-    /** 1 in 50 per open-water catch, plus that again for each point of luck. */
-    static final double FISHING_CHANCE = .02;
+    // Chances: config loot.barter_chance (1 in 40) and loot.fishing_chance (1 in 50, plus that per point of luck).
 
     /** Replaces one barter's result, or null to keep vanilla's. */
     public static ItemStack barter(RandomSource random) {
-        if (random.nextDouble() >= BARTER_CHANCE) return null;
+        if (!net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.BARTERING) || random.nextDouble() >= net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.BARTER_CHANCE)) return null;
         ItemStack stack = ComponentArrowItem.createComponentArrow(
                 ArrowComponent.GOLD_TIP, ArrowComponent.BLAZE_ROD_SHAFT, ArrowComponent.FEATHER_FLETCHING);
         stack.setCount(4 + random.nextInt(5));
@@ -28,10 +25,10 @@ public final class VanillaSources {
 
     /** Called after a rod pulled in a catch: now and then a few treasure arrows come up with it. */
     public static void fished(FishingHook hook, int luck) {
-        if (!(hook.level() instanceof ServerLevel level) || !hook.isOpenWaterFishing()) return;
+        if (!(hook.level() instanceof ServerLevel level) || !hook.isOpenWaterFishing() || !net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.FISHING)) return;
         Player player = hook.getPlayerOwner();
         if (player == null) return;
-        if (level.getRandom().nextDouble() >= FISHING_CHANCE * (1 + Math.max(0, luck))) return;
+        if (level.getRandom().nextDouble() >= net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.FISHING_CHANCE) * (1 + Math.max(0, luck))) return;
         ItemStack stack = fishingTreasure(level.getRandom());
         var drop = new ItemEntity(level, hook.getX(), hook.getY(), hook.getZ(), stack);
         double dx = player.getX() - hook.getX(), dy = player.getY() - hook.getY(), dz = player.getZ() - hook.getZ();

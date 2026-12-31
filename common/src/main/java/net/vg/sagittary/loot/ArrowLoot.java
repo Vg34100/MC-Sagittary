@@ -25,6 +25,8 @@ public final class ArrowLoot {
 
     /** Called for every loot table load with the table's id (namespace:path). */
     public static void modify(String id, LootEvent.LootTableModificationContext context) {
+        if (id.startsWith("minecraft:entities/") && !net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.MOB_DROPS)) return;
+        if (id.startsWith("minecraft:chests/") && !net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.CHEST_ARROWS)) return;
         switch (id) {
             // Archer drops: only when a player made the kill, like vanilla's rare drops.
             case "minecraft:entities/skeleton" -> drop(context, MobArrows.Archer.SKELETON);
@@ -56,7 +58,7 @@ public final class ArrowLoot {
                 .setRolls(SagittaryLootModifier.oneRoll())
                 .add(arrows(archer.tip, archer.shaft, archer.fletching, 1, 3, 1))
                 .when(LootItemKilledByPlayerCondition.killedByPlayer())
-                .when(LootItemRandomChanceCondition.randomChance(0.12F)));
+                .when(LootItemRandomChanceCondition.randomChance(net.vg.sagittary.config.SagittarySettings.get(net.vg.sagittary.config.SagittarySettings.MOB_DROP_CHANCE).floatValue())));
     }
 
     private static void chest(LootEvent.LootTableModificationContext context, float chance, LootPoolEntryContainer.Builder<?>... entries) {

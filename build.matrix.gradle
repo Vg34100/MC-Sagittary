@@ -40,6 +40,8 @@ repositories {
     maven { url 'https://maven.neoforged.net/releases/' }
     maven { url 'https://api.modrinth.com/maven' }
     maven { url 'https://maven.minecraftforge.net/' }
+    maven { url 'https://maven.terraformersmc.com/' }
+    maven { url 'https://maven.shedaniel.me/' }
 }
 
 sourceSets.main {
@@ -88,6 +90,7 @@ compatRoots.each { tree, dirs ->
                 path: rootProject.relativePath(dir)])
     }
 }
+stonecutter.constants.match(loader, 'fabric', 'neoforge', 'forge')
 def prepareJava = stonecutter.tasks.prepare.get('main')
 prepareJava.configure {
     root.set(rootProject.projectDir)
@@ -187,6 +190,23 @@ dependencies {
     // With JEI loaded alone on Forge, its plain helper library goes on the dev classpath by hand.
     if (isForge) forgeRuntimeLibrary "net.mezzdev:deduplicating-runner:0.1.0"
     if (matrix.getProperty('jei_config_version')) add(legacy ? 'modRuntimeOnly' : 'runtimeOnly', "net.mezzdev.config:mezz_config-${minecraftVersion}-${loader}:${required('jei_config_version')}") { transitive = false }
+    // Optional settings entry in Mod Menu (Fabric). Compile only; the dev runtime copy is for screenshots.
+    if (isFabric && matrix.getProperty('modmenu_version')) {
+        add(legacy ? 'modCompileOnly' : 'compileOnly', "com.terraformersmc:modmenu:${required('modmenu_version')}") { transitive = false }
+        if (providers.gradleProperty('modmenu_dev').getOrElse('true').toBoolean())
+            add(legacy ? 'modLocalRuntime' : 'localRuntime', "com.terraformersmc:modmenu:${required('modmenu_version')}") { transitive = false }
+    }
+    // Optional EMI categories (EMI has no release after 1.21.1).
+    if (matrix.getProperty('emi_version')) {
+        // EMI's xplat API is published in Mojang names: plain compileOnly, no remapping.
+        compileOnly "dev.emi:emi-xplat-mojmap:${required('emi_version')}:api"
+    }
+    // Optional REI categories (REI has no release for NeoForge 26.1 / 26.1.1; those targets are not built).
+    if (matrix.getProperty('rei_version')) {
+        ["api", "default-plugin"].each { part ->
+            add(legacy ? 'modCompileOnly' : 'compileOnly', "me.shedaniel:RoughlyEnoughItems-${part}-${loader}:${required('rei_version')}") { transitive = false }
+        }
+    }
 }
 apply from: rootProject.file('gradle/dev-integrations.gradle')
 configureDevIntegrations(matrix, legacy)

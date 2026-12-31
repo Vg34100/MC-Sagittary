@@ -27,6 +27,8 @@ public enum ArrowComponent {
     BRONZE_TIP("bronze", ComponentType.TIP, "spelunkery:bronze_ingot", 1.1f, 0.0f, SpelunkeryTipEffects::bronze),
     ELECTRUM_TIP("electrum", ComponentType.TIP, "spelunkery:electrum_ingot", 1.15f, 0.05f, SpelunkeryTipEffects::electrum),
     INVAR_TIP("invar", ComponentType.TIP, "spelunkery:invar_ingot", 1.45f, -0.1f, SpelunkeryTipEffects::invar),
+    HONEYCOMB_TIP("honeycomb", ComponentType.TIP, Items.HONEYCOMB, 0.9f, 0.0f, HoneycombTipEffect::new),
+    MAGMA_CREAM_TIP("magma_cream", ComponentType.TIP, Items.MAGMA_CREAM, 1.05f, 0.0f, MagmaCreamTipEffect::new),
 
     // Shafts
     STICK_SHAFT("stick", ComponentType.SHAFT, Items.STICK, 1.0f, 0.0f, StickShaftEffect::new),
@@ -92,8 +94,19 @@ public enum ArrowComponent {
         *///? }
     }
     
+    /** Damage multiplier, after any override in config/sagittary.properties. */
     public float getDamageModifier() {
+        return net.vg.sagittary.config.SagittarySettings.damageModifier(this);
+    }
+
+    /** The built-in damage multiplier (the config default). */
+    public float getDefaultDamageModifier() {
         return damageModifier;
+    }
+
+    /** Config key part, e.g. "flint_tip". */
+    public String configName() {
+        return materialName + "_" + type.name().toLowerCase(java.util.Locale.ROOT);
     }
     
     public float getSpeedModifier() {

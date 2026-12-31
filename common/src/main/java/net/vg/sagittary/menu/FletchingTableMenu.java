@@ -20,6 +20,7 @@ import net.vg.sagittary.component.ArrowComponent;
 import net.vg.sagittary.advancement.ArrowDiscoveryAdvancements;
 import net.vg.sagittary.item.ComponentArrowItem;
 import net.vg.sagittary.registry.ObjectRegistry;
+import net.vg.sagittary.config.SagittarySettings;
 
 public class FletchingTableMenu extends AbstractContainerMenu {
     private final Container fletchingContainer;
@@ -94,7 +95,7 @@ public class FletchingTableMenu extends AbstractContainerMenu {
                 shaft == ArrowComponent.STICK_SHAFT &&
                 fletching == ArrowComponent.FEATHER_FLETCHING) {
                 // Create tipped arrows with the potion effect
-                ItemStack tippedArrow = new ItemStack(Items.TIPPED_ARROW, 8);
+                ItemStack tippedArrow = new ItemStack(Items.TIPPED_ARROW, SagittarySettings.get(SagittarySettings.TIPPED_ARROWS_PER_CRAFT));
                 // Copy potion contents from lingering potion to tipped arrow
                 //? if >=1.21 {
                 PotionContents potionContents = tipStack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
@@ -122,18 +123,18 @@ public class FletchingTableMenu extends AbstractContainerMenu {
                     shaft == ArrowComponent.STICK_SHAFT &&
                     fletching == ArrowComponent.FEATHER_FLETCHING) {
                     // Output vanilla arrows - 8 arrows instead of 6 for efficiency bonus
-                    result = new ItemStack(Items.ARROW, 8);
+                    result = new ItemStack(Items.ARROW, SagittarySettings.get(SagittarySettings.PLAIN_ARROWS_PER_CRAFT));
                 }
                 // Special case: glowstone + stick + feather = spectral arrows
                 else if (tip == ArrowComponent.GLOWSTONE_TIP &&
                          shaft == ArrowComponent.STICK_SHAFT &&
                          fletching == ArrowComponent.FEATHER_FLETCHING) {
                     // Output spectral arrows
-                    result = new ItemStack(Items.SPECTRAL_ARROW, 8);
+                    result = new ItemStack(Items.SPECTRAL_ARROW, SagittarySettings.get(SagittarySettings.SPECTRAL_ARROWS_PER_CRAFT));
                 } else {
                     // Output component arrows
                     result = ComponentArrowItem.createComponentArrow(tip, shaft, fletching);
-                    result.setCount(6); // Make 6 arrows like bulk crafting
+                    result.setCount(SagittarySettings.get(SagittarySettings.COMPONENT_ARROWS_PER_CRAFT));
                 }
 
                 this.resultContainer.setItem(0, result);
@@ -265,8 +266,27 @@ public class FletchingTableMenu extends AbstractContainerMenu {
     }
     
     private class ResultSlot extends Slot {
+        /** Items taken since the last onTake, like vanilla's ResultSlot (shift-click and normal takes). */
+        private int removeCount;
+        private ItemStack taken = ItemStack.EMPTY;
+
         public ResultSlot(Container container, int slot, int x, int y) {
             super(container, slot, x, y);
+        }
+
+        @Override
+        public ItemStack remove(int amount) {
+            if (this.hasItem()) {
+                removeCount += Math.min(amount, this.getItem().getCount());
+                taken = this.getItem().copy();
+            }
+            return super.remove(amount);
+        }
+
+        @Override
+        protected void onQuickCraft(ItemStack stack, int amount) {
+            removeCount += amount;
+            taken = stack.copy();
         }
         
         @Override
@@ -278,6 +298,18 @@ public class FletchingTableMenu extends AbstractContainerMenu {
         public void onTake(Player player, ItemStack stack) {
             if (player instanceof ServerPlayer serverPlayer) {
                 ArrowDiscoveryAdvancements.recordCraft(serverPlayer, stack);
+            }
+            // Vanilla's "Crafted" statistic for the arrows made, as a crafting table result slot does.
+            ItemStack crafted = !taken.isEmpty() ? taken : stack.copy();
+            int made = removeCount > 0 ? removeCount : stack.getCount();
+            removeCount = 0;
+            taken = ItemStack.EMPTY;
+            if (made > 0 && !crafted.isEmpty()) {
+                //? if >=26.1 {
+                crafted.onCraftedBy(player, made);
+                //? } else {
+                /*crafted.onCraftedBy(player.level(), player, made);
+                *///? }
             }
             access.execute(net.vg.sagittary.feel.SagittaryFeel::fletchCraft);
             // Consume one item from each input slot
